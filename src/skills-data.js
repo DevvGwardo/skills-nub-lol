@@ -1,0 +1,443 @@
+window.NUB_SKILLS = [
+  {
+    "id": "argon-pc-subagent",
+    "num": "01",
+    "name": "argon-pc-subagent",
+    "origin": "NubAgent",
+    "category": "NubAgent",
+    "tier": "CORE",
+    "lines": 87,
+    "typeLine": "NubAgent Skill · NubAgent",
+    "desc": ">-",
+    "tags": [
+      "Gemini 4 Argon",
+      "Subagent",
+      "cua-driver",
+      "agy CLI"
+    ],
+    "mood": "working",
+    "art": "./assets/skills/argon-pc-subagent.svg",
+    "skillPath": "./skills/argon-pc-subagent/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/argon-pc-subagent/SKILL.md"
+  },
+  {
+    "id": "blueprint",
+    "num": "02",
+    "name": "blueprint",
+    "origin": "NubAgent",
+    "category": "NubAgent",
+    "tier": "CORE",
+    "lines": 374,
+    "typeLine": "NubAgent Skill · NubAgent",
+    "desc": "Build reproducible product and platform evidence reports.",
+    "tags": [
+      "Evidence",
+      "Reports",
+      "Audit",
+      "Reproducible"
+    ],
+    "mood": "curious",
+    "art": "./assets/skills/blueprint.svg",
+    "skillPath": "./skills/blueprint/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/blueprint/SKILL.md"
+  },
+  {
+    "id": "nub-mascot",
+    "num": "03",
+    "name": "nub-mascot",
+    "origin": "NubAgent",
+    "category": "NubAgent",
+    "tier": "CORE",
+    "lines": 64,
+    "typeLine": "NubAgent Skill · NubAgent",
+    "desc": "Integrate the real @nub/mascot-engine (MascotEngine + MascotV5) into React or static web apps, wire the waitlist.nub.lol intro choreography, and strip unwanted SVG shadows or white boxes.",
+    "tags": [
+      "MascotEngine",
+      "SVG",
+      "Choreography",
+      "Nub"
+    ],
+    "mood": "celebrate",
+    "art": "./assets/skills/nub-mascot.svg",
+    "skillPath": "./skills/nub-mascot/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/nub-mascot/SKILL.md"
+  },
+  {
+    "id": "ui-eval-loop",
+    "num": "04",
+    "name": "ui-eval-loop",
+    "origin": "NubAgent",
+    "category": "NubAgent",
+    "tier": "CORE",
+    "lines": 55,
+    "typeLine": "NubAgent Skill · NubAgent",
+    "desc": "Visual QA and iterative polish loop for UI changes. Captures real rendered screenshots (with proper tab isolation), critiques layout/contrast/motion/craft, fixes defects, and re-verifies before replying.",
+    "tags": [
+      "Visual QA",
+      "Screenshots",
+      "Polish",
+      "Browser"
+    ],
+    "mood": "happy",
+    "art": "./assets/skills/ui-eval-loop.svg",
+    "skillPath": "./skills/ui-eval-loop/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/ui-eval-loop/SKILL.md"
+  },
+  {
+    "id": "awwwards",
+    "num": "05",
+    "name": "awwwards",
+    "origin": "Personal",
+    "category": "Design & Web",
+    "tier": "PRO",
+    "lines": 358,
+    "typeLine": "Personal Skill · Design & Web",
+    "desc": "Build award-caliber websites from a one-line prompt such as \"make me a portfolio, my name is Ana\". Uses the bar of sites that win Awwwards Site of the Day as a quality standard. Covers concept, art direction, typography, motion choreography, WebGL, page transitions, real content, SEO, accessibility and performance, then visual QA in a browser. Next.js by default, Astro for animation-heavy static showcases, or the stack the project already uses. Use for portfolios, studio or agency sites, personal sites, product or brand launches, landing pages that must impress, and any request for an award-winning, premium, immersive, creative or \"insane\" website. To only score or review a site without changing it, use /jury.",
+    "tags": [
+      "Art Direction",
+      "Motion",
+      "WebGL",
+      "Next.js"
+    ],
+    "mood": "celebrate",
+    "art": "./assets/skills/awwwards.svg",
+    "skillPath": "./skills/awwwards/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/awwwards/SKILL.md"
+  },
+  {
+    "id": "clone-site",
+    "num": "06",
+    "name": "clone-site",
+    "origin": "Personal",
+    "category": "Design & Web",
+    "tier": "WORKFLOW",
+    "lines": 274,
+    "typeLine": "Personal Skill · Design & Web",
+    "desc": ">-",
+    "tags": [
+      "Recon",
+      "Teardown",
+      "DOM + GPU",
+      "Visual QA"
+    ],
+    "mood": "working",
+    "art": "./assets/skills/clone-site.svg",
+    "skillPath": "./skills/clone-site/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/clone-site/SKILL.md"
+  },
+  {
+    "id": "design-taste-frontend",
+    "num": "07",
+    "name": "design-taste-frontend",
+    "origin": "Personal",
+    "category": "Design & Web",
+    "tier": "PRO",
+    "lines": 382,
+    "typeLine": "Personal Skill · Design & Web",
+    "desc": ">-",
+    "tags": [
+      "Anti-Slop",
+      "Editorial",
+      "Layout",
+      "Craft"
+    ],
+    "mood": "happy",
+    "art": "./assets/skills/design-taste-frontend.svg",
+    "skillPath": "./skills/design-taste-frontend/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/design-taste-frontend/SKILL.md"
+  },
+  {
+    "id": "dom-clone",
+    "num": "08",
+    "name": "dom-clone",
+    "origin": "Personal",
+    "category": "Design & Web",
+    "tier": "WORKFLOW",
+    "lines": 146,
+    "typeLine": "Personal Skill · Design & Web",
+    "desc": ">-",
+    "tags": [
+      "DOM/CSS",
+      "ComputedStyle",
+      "Components",
+      "Layout"
+    ],
+    "mood": "working",
+    "art": "./assets/skills/dom-clone.svg",
+    "skillPath": "./skills/dom-clone/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/dom-clone/SKILL.md"
+  },
+  {
+    "id": "jury",
+    "num": "09",
+    "name": "jury",
+    "origin": "Personal",
+    "category": "Design & Web",
+    "tier": "PRO",
+    "lines": 157,
+    "typeLine": "Personal Skill · Design & Web",
+    "desc": "Score any website the way an Awwwards jury would, from evidence alone. Screenshots every page type on desktop, a throttled phone and reduced motion, measures LCP, CLS, FPS, axe, keyboard focus and hover feedback, audits SEO and metadata, then a fresh critic that never sees the code scores Design, Usability, Creativity, Content and the six developer areas, with a ranked fix list. Use when someone asks to review, critique, score, rate or roast a website, portfolio or landing page, asks whether a site is good enough for Awwwards or Site of the Day, or wants design QA of a live URL or a local build. Not for building or redesigning a site; use /awwwards for that.",
+    "tags": [
+      "Design QA",
+      "Lighthouse",
+      "Axe",
+      "Scoring"
+    ],
+    "mood": "curious",
+    "art": "./assets/skills/jury.svg",
+    "skillPath": "./skills/jury/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/jury/SKILL.md"
+  },
+  {
+    "id": "remix-site",
+    "num": "10",
+    "name": "remix-site",
+    "origin": "Personal",
+    "category": "Design & Web",
+    "tier": "WORKFLOW",
+    "lines": 197,
+    "typeLine": "Personal Skill · Design & Web",
+    "desc": ">-",
+    "tags": [
+      "Reskin",
+      "Tokens",
+      "Directions",
+      "Tweak Panel"
+    ],
+    "mood": "celebrate",
+    "art": "./assets/skills/remix-site.svg",
+    "skillPath": "./skills/remix-site/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/remix-site/SKILL.md"
+  },
+  {
+    "id": "shader-extract",
+    "num": "11",
+    "name": "shader-extract",
+    "origin": "Personal",
+    "category": "Design & Web",
+    "tier": "WORKFLOW",
+    "lines": 105,
+    "typeLine": "Personal Skill · Design & Web",
+    "desc": ">-",
+    "tags": [
+      "WebGL",
+      "WebGPU",
+      "Three.js",
+      "Shaders"
+    ],
+    "mood": "curious",
+    "art": "./assets/skills/shader-extract.svg",
+    "skillPath": "./skills/shader-extract/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/shader-extract/SKILL.md"
+  },
+  {
+    "id": "hyperframes",
+    "num": "12",
+    "name": "hyperframes",
+    "origin": "Personal",
+    "category": "Video & Motion",
+    "tier": "PRO",
+    "lines": 80,
+    "typeLine": "Personal Skill · Video & Motion",
+    "desc": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
+    "tags": [
+      "HTML-to-Video",
+      "Render Contract",
+      "Timeline",
+      "Motion"
+    ],
+    "mood": "celebrate",
+    "art": "./assets/skills/hyperframes.svg",
+    "skillPath": "./skills/hyperframes/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/hyperframes/SKILL.md"
+  },
+  {
+    "id": "hyperframes-cli",
+    "num": "13",
+    "name": "hyperframes-cli",
+    "origin": "Personal",
+    "category": "Video & Motion",
+    "tier": "PRO",
+    "lines": 104,
+    "typeLine": "Personal Skill · Video & Motion",
+    "desc": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
+    "tags": [
+      "CLI",
+      "Scaffold",
+      "Render",
+      "Preview"
+    ],
+    "mood": "working",
+    "art": "./assets/skills/hyperframes-cli.svg",
+    "skillPath": "./skills/hyperframes-cli/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/hyperframes-cli/SKILL.md"
+  },
+  {
+    "id": "hyperframes-registry",
+    "num": "14",
+    "name": "hyperframes-registry",
+    "origin": "Personal",
+    "category": "Video & Motion",
+    "tier": "PRO",
+    "lines": 61,
+    "typeLine": "Personal Skill · Video & Motion",
+    "desc": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and catalog.",
+    "tags": [
+      "450+ Blocks",
+      "Transitions",
+      "Kinetic Type",
+      "3D"
+    ],
+    "mood": "happy",
+    "art": "./assets/skills/hyperframes-registry.svg",
+    "skillPath": "./skills/hyperframes-registry/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/hyperframes-registry/SKILL.md"
+  },
+  {
+    "id": "media-use",
+    "num": "15",
+    "name": "media-use",
+    "origin": "Personal",
+    "category": "Video & Motion",
+    "tier": "WORKFLOW",
+    "lines": 64,
+    "typeLine": "Personal Skill · Video & Motion",
+    "desc": "Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - with HeyGen or free local tools, and mix placed audio. Also for footage that looks dark, flat or dull, or should be stylized or hidden.",
+    "tags": [
+      "Voiceover",
+      "Audio Mix",
+      "Color Grade",
+      "Assets"
+    ],
+    "mood": "curious",
+    "art": "./assets/skills/media-use.svg",
+    "skillPath": "./skills/media-use/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/media-use/SKILL.md"
+  },
+  {
+    "id": "reverse-any-video",
+    "num": "16",
+    "name": "reverse-any-video",
+    "origin": "Personal",
+    "category": "Video & Motion",
+    "tier": "WORKFLOW",
+    "lines": 40,
+    "typeLine": "Personal Skill · Video & Motion",
+    "desc": "Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame. Use to reverse, recreate, remake, replicate or copy a video, or 「复刻这个视频」「照着这个视频做一个」.",
+    "tags": [
+      "Frame-by-Frame",
+      "Rebuild",
+      "HyperFrames",
+      "Motion"
+    ],
+    "mood": "working",
+    "art": "./assets/skills/reverse-any-video.svg",
+    "skillPath": "./skills/reverse-any-video/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/reverse-any-video/SKILL.md"
+  },
+  {
+    "id": "style-sampling",
+    "num": "17",
+    "name": "style-sampling",
+    "origin": "Personal",
+    "category": "Video & Motion",
+    "tier": "WORKFLOW",
+    "lines": 55,
+    "typeLine": "Personal Skill · Video & Motion",
+    "desc": "Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic. Use for \"an episode of\", \"in the style of\", \"sample this style\", 「用这个风格做一集」. One video to copy is reverse-any-video.",
+    "tags": [
+      "Explainer",
+      "3D Brand",
+      "Collage",
+      "Format"
+    ],
+    "mood": "happy",
+    "art": "./assets/skills/style-sampling.svg",
+    "skillPath": "./skills/style-sampling/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/style-sampling/SKILL.md"
+  },
+  {
+    "id": "code-review",
+    "num": "18",
+    "name": "code-review",
+    "origin": "Personal",
+    "category": "Agents & Code",
+    "tier": "PRO",
+    "lines": 90,
+    "typeLine": "Personal Skill · Agents & Code",
+    "desc": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \\\"review since X\\\".",
+    "tags": [
+      "Standards",
+      "Spec",
+      "Parallel Review",
+      "Diff"
+    ],
+    "mood": "working",
+    "art": "./assets/skills/code-review.svg",
+    "skillPath": "./skills/code-review/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/code-review/SKILL.md"
+  },
+  {
+    "id": "gemini-local-fs",
+    "num": "19",
+    "name": "gemini-local-fs",
+    "origin": "Personal",
+    "category": "Agents & Code",
+    "tier": "PRO",
+    "lines": 75,
+    "typeLine": "Personal Skill · Agents & Code",
+    "desc": "Autonomous Codex/Claude-Code-grade local agent bridge for Gemini (no API key required) with isolated worker tabs, Windows QuickEdit anti-freeze, process-tree timeout kills, atomic multi-file batch_edit, visual screenshot uploads (browser_check/attach_image), persistent stdio MCP sessions, AGENTS.md/GEMINI.md repo memory, git worktree isolation, auto-verify test loops, background dev servers, and checkpoints/rollback. Use whenever the user asks Gemini, Hermes Agent, Google Antigravity, or any desktop agent to inspect, code, refactor, test, build, red-team, verify UI visually, or work in isolated git branches on local PC or Mac repositories.",
+    "tags": [
+      "Local Bridge",
+      "Worktrees",
+      "MCP",
+      "Auto-Verify"
+    ],
+    "mood": "working",
+    "art": "./assets/skills/gemini-local-fs.svg",
+    "skillPath": "./skills/gemini-local-fs/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/gemini-local-fs/SKILL.md"
+  },
+  {
+    "id": "no-comments",
+    "num": "20",
+    "name": "no-comments",
+    "origin": "Personal",
+    "category": "Agents & Code",
+    "tier": "UTILITY",
+    "lines": 25,
+    "typeLine": "Personal Skill · Agents & Code",
+    "desc": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints.",
+    "tags": [
+      "Clean Code",
+      "Lint",
+      "Refactor",
+      "Hygiene"
+    ],
+    "mood": "happy",
+    "art": "./assets/skills/no-comments.svg",
+    "skillPath": "./skills/no-comments/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/no-comments/SKILL.md"
+  },
+  {
+    "id": "poteto-mode",
+    "num": "21",
+    "name": "poteto-mode",
+    "origin": "Personal",
+    "category": "Agents & Code",
+    "tier": "STYLE",
+    "lines": 111,
+    "typeLine": "Personal Skill · Agents & Code",
+    "desc": "poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style.",
+    "tags": [
+      "Concise",
+      "Subagents",
+      "Unslopped",
+      "Verified"
+    ],
+    "mood": "happy",
+    "art": "./assets/skills/poteto-mode.svg",
+    "skillPath": "./skills/poteto-mode/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/poteto-mode/SKILL.md"
+  }
+];

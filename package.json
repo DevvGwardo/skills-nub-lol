@@ -1,0 +1,11 @@
+{
+  "name": "skills-nub-lol",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Public archive of NubAgent and DevvGwardo agent skills for skills.nub.lol",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "npx --yes serve dist -l 3001"
+  }
+}

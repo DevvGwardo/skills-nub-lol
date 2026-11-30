@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NubAgent Skills · skills.nub.lol</title>
+  <meta name="description" content="Public archive of NubAgent and DevvGwardo agent skills — powered by @nub/mascot-engine." />
+  <meta property="og:title" content="NubAgent Skills · skills.nub.lol" />
+  <meta property="og:description" content="An interactive orbital archive of NubAgent and personal agent SKILL.md workflows." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://skills.nub.lol" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- First-Load Intro Overlay -->
+  <div class="nub-intro" id="introOverlay" role="dialog" aria-modal="true" aria-label="meet nub agent">
+    <div class="nub-intro-inner">
+      <div class="nub-intro-orb nub-intro-orb--rest" id="introOrbWrap">
+        <div style="position: relative;">
+          <div id="introMascotHost" style="width: 128px; height: 128px; display: grid; place-items: center; overflow: visible;"></div>
+          <div class="nub-intro-bubble-wrap" id="introBubbleWrap" aria-live="polite" aria-atomic="true">
+            <div class="nub-intro-bubble--one" id="introBubbleText">welcome to the skills archive</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="nub-intro-skip" id="introSkipBtn" aria-label="Skip intro" title="Skip">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- Ambient Floating Orbs -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="amb-orb amb-orb--1"></span>
+    <span class="amb-orb amb-orb--2"></span>
+    <span class="amb-orb amb-orb--3"></span>
+  </div>
+
+  <main class="universe-shell" id="appRoot">
+    <!-- Minimal Floating Header -->
+    <header class="top-bar">
+      <div class="brand-lockup pop-in" style="--d: 0" id="brandLockup" title="Click Nub Agent to spin">
+        <div class="brand-mascot-host" id="brandMascotHost" aria-hidden="true"></div>
+        <span class="brand-name">NubAgent</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub">skills.nub.lol</span>
+      </div>
+
+      <nav class="top-actions" aria-label="Skills archive controls">
+        <div class="filter-pills pop-in" style="--d: 1" id="filterPills" role="tablist" aria-label="Filter skills"></div>
+        <button type="button" class="ghost-btn pop-in" style="--d: 2" id="orbitToggleBtn" title="Pause or resume orbit">Pause Orbit</button>
+        <button type="button" class="ghost-btn pop-in" style="--d: 3" id="randomBtn" title="Jump to a random skill (R)">Surprise Me</button>
+        <button type="button" class="ghost-btn pop-in" style="--d: 4" id="replayIntroBtn">Replay Intro</button>
+        <a class="ghost-btn ghost-btn--accent pop-in" style="--d: 5" href="https://github.com/DevvGwardo/skills-nub-lol" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Interactive Stage: Orbital Constellation + Open Editorial Spotlight -->
+    <section class="cosmos-grid" aria-label="Interactive skills constellation">
+      <!-- Left: Living Orbital System with Nub Agent at the Center -->
+      <div class="orbit-stage pop-in" style="--d: 3" id="orbitStage">
+        <svg class="orbit-svg" id="orbitSvg" viewBox="0 0 540 540" aria-hidden="true">
+          <defs>
+            <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6bb1ff" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#ffc0d8" stop-opacity="0.9" />
+            </linearGradient>
+          </defs>
+          <circle class="orbit-ring" cx="270" cy="270" r="118" />
+          <circle class="orbit-ring" cx="270" cy="270" r="176" />
+          <circle class="orbit-ring" cx="270" cy="270" r="234" />
+          <line class="orbit-beam" id="orbitBeam" x1="270" y1="270" x2="270" y2="270" />
+          <line class="orbit-beam-pulse" id="orbitBeamPulse" x1="270" y1="270" x2="270" y2="270" />
+          <circle class="orbit-beam-ring" id="orbitBeamRing" cx="270" cy="270" r="34" />
+          <circle class="orbit-beam-dot" id="orbitBeamDot" cx="270" cy="270" r="4" />
+        </svg>
+
+        <!-- Center Core: Live Nub Agent Mascot + Chat-Box Quip -->
+        <div class="nub-core pop-in" style="--d: 4" id="nubCore" role="button" tabindex="0" aria-label="Nub Agent mascot — click for a trick">
+          <div class="core-chat-wrap" id="coreChatWrap" aria-live="polite">
+            <div class="core-chat-bubble" id="coreChatText">argon-pc-subagent · CORE</div>
+          </div>
+          <div class="core-halo" aria-hidden="true"></div>
+          <div class="core-mascot-host" id="coreMascotHost"></div>
+        </div>
+
+        <!-- Orbital Skill Nodes injected here -->
+        <div class="orbit-nodes" id="orbitNodes"></div>
+      </div>
+
+      <!-- Right: Open Editorial Spotlight -->
+      <div class="spotlight" id="spotlight">
+        <div class="spot-visual pop-in" style="--d: 5">
+          <div class="spot-portal" id="spotPortal">
+            <img id="spotImg" src="" alt="" draggable="false" />
+          </div>
+        </div>
+
+        <h1 class="spot-title pop-in" style="--d: 6" id="spotTitle">argon-pc-subagent</h1>
+
+        <div class="spot-meta pop-in" style="--d: 7" id="spotMeta"></div>
+
+        <p class="spot-desc pop-in" style="--d: 8" id="spotDesc"></p>
+
+        <div class="spot-tags pop-in" style="--d: 9" id="spotTags"></div>
+
+        <div class="spot-actions pop-in" style="--d: 10">
+          <span id="spotCtaWrap" class="spot-cta-group"></span>
+          <div class="spot-dots" id="spotDots" aria-label="Skill index"></div>
+          <div class="spot-steppers">
+            <button type="button" class="nav-circle" id="prevBtn" aria-label="Previous skill" title="Previous (Left Arrow)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="nav-circle" id="nextBtn" aria-label="Next skill" title="Next (Right Arrow)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="cosmos-foot pop-in" style="--d: 11">
+      <span>Powered by <strong>@nub/mascot-engine</strong></span>
+      <span>&middot;</span>
+      <span>Public SKILL.md archive for <strong>NubAgent</strong> &amp; <strong>DevvGwardo</strong></span>
+      <span>&middot;</span>
+      <span>Keys: &larr; &rarr; / R</span>
+    </footer>
+  </main>
+
+  <!-- SKILL.md Reader Modal -->
+  <div class="skill-modal" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle" hidden>
+    <div class="skill-modal-backdrop" id="skillModalBackdrop"></div>
+    <div class="skill-modal-panel">
+      <div class="skill-modal-head">
+        <div>
+          <span class="skill-modal-kicker" id="skillModalKicker">SKILL.md</span>
+          <h2 class="skill-modal-title" id="skillModalTitle">argon-pc-subagent</h2>
+        </div>
+        <div class="skill-modal-actions">
+          <button type="button" class="ghost-btn" id="copySkillBtn">Copy SKILL.md</button>
+          <a class="ghost-btn ghost-btn--accent" id="rawSkillLink" href="#" target="_blank" rel="noopener noreferrer">Raw</a>
+          <button type="button" class="nav-circle" id="closeSkillModalBtn" aria-label="Close modal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <pre class="skill-modal-body" id="skillModalBody">Loading...</pre>
+    </div>
+  </div>
+
+  <script src="./vendor/mascot-engine.js"></script>
+  <script src="./skills-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
