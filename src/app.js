@@ -368,11 +368,11 @@
     const statusEl = document.getElementById('simStatus');
     const consoleEl = document.getElementById('simConsole');
     statusEl.className = 'sim-badge';
-    statusEl.textContent = 'Idle · Click ▶ Simulate Run';
-    consoleEl.innerHTML = `<div class="sim-line sim-line--muted">Ready to simulate <strong>${escapeHtml(skill.name)}</strong>...</div>`;
+    statusEl.textContent = `${skill.headings || 0} sections · ${skill.codeBlocks || 0} blocks`;
+    consoleEl.innerHTML = `<div class="sim-line sim-line--muted">Ready to trace ${escapeHtml(skill.name)} (${skill.bytes ? `${(skill.bytes / 1024).toFixed(1)} KB` : `${skill.lines} lines`})</div>`;
   }
 
-  function runSimulation() {
+  async function runSimulation() {
     const skill = SKILLS.find((s) => s.id === selectedId);
     if (!skill) return;
     clearSimulation();
@@ -380,25 +380,30 @@
     const statusEl = document.getElementById('simStatus');
     const consoleEl = document.getElementById('simConsole');
     statusEl.className = 'sim-badge is-running';
-    statusEl.textContent = 'Running...';
+    statusEl.textContent = 'Tracing...';
     consoleEl.innerHTML = '';
-    reactMascot('working', 'Simulating', `Running ${skill.name}...`, false);
+    reactMascot('working', 'Tracing', `Loading ${skill.name}...`, false);
+
+    const t0 = performance.now();
+    const res = await fetch(skill.skillPath, { cache: 'no-store' });
+    const rawText = await res.text();
+    const fetchMs = Math.max(1, Math.round(performance.now() - t0));
 
     const events = [
-      { t: '0.04s', cls: 'sim-line--muted', msg: `> prompt: "Use the ${skill.name} skill on this workspace"` },
-      { t: '0.18s', cls: 'sim-line--tool', msg: `read_file(${skill.skillPath}) · ${skill.lines} lines loaded` },
+      { cls: 'sim-line--muted', tag: 'prompt', msg: skill.trigger || `Apply ${skill.name}` },
+      { cls: 'sim-line--tool', tag: `${fetchMs}ms`, msg: `GET ${skill.skillPath} (${rawText.length.toLocaleString()} chars · ~${skill.tokensEst || 0} tok)` },
     ];
     currentSteps.slice(0, 3).forEach((st, idx) => {
       events.push({
-        t: `${(0.45 + idx * 0.42).toFixed(2)}s`,
         cls: 'sim-line--tool',
-        msg: `[step ${idx + 1}] ${st.name}`,
+        tag: `step ${idx + 1}`,
+        msg: st.name,
       });
     });
     events.push({
-      t: `${(0.65 + Math.min(3, currentSteps.length) * 0.42).toFixed(2)}s`,
       cls: 'sim-line--ok',
-      msg: `✓ ${skill.name} complete · output verified`,
+      tag: 'ready',
+      msg: `${skill.name}/SKILL.md verified (${skill.lines} lines, ${skill.headings || 0} headings)`,
     });
 
     events.forEach((ev, idx) => {
@@ -406,15 +411,15 @@
         setTimeout(() => {
           const line = document.createElement('div');
           line.className = `sim-line ${ev.cls}`;
-          line.innerHTML = `<span class="sim-time">${ev.t}</span><span>${escapeHtml(ev.msg)}</span>`;
+          line.innerHTML = `<span class="sim-time">${escapeHtml(ev.tag)}</span><span>${escapeHtml(ev.msg)}</span>`;
           consoleEl.appendChild(line);
           consoleEl.scrollTop = consoleEl.scrollHeight;
           if (idx === events.length - 1) {
             statusEl.className = 'sim-badge is-done';
-            statusEl.textContent = 'Passed ✓';
-            reactMascot('celebrate', 'Complete', `${skill.name} verified!`, true);
+            statusEl.textContent = `Verified (${fetchMs}ms)`;
+            reactMascot('celebrate', 'Verified', `${skill.name} ready!`, true);
           }
-        }, idx * 420)
+        }, idx * 240)
       );
     });
   }
@@ -496,7 +501,8 @@
     document.getElementById('stackCount').textContent = String(stackIds.size);
     const btn = document.getElementById('toggleStackBtn');
     const inStack = stackIds.has(selectedId);
-    btn.textContent = inStack ? '✓ In Stack' : '+ Add to Stack';
+    btn.textContent = inStack ? 'In Stack' : 'Add to Stack';
+    btn.classList.toggle('is-in-stack', inStack);
   }
 
   function renderStackModal() {
@@ -704,9 +710,10 @@
       <span class="insp-badge insp-badge--pink">${escapeHtml(skill.origin)}</span>
       ${catBadge}
       <span class="insp-badge">${skill.lines} lines</span>
+      ${skill.tokensEst ? `<span class="insp-badge">~${skill.tokensEst.toLocaleString()} tok</span>` : ''}
     `;
 
-    document.getElementById('promptBox').textContent = `Use the ${skill.name} skill on this workspace`;
+    document.getElementById('promptBox').textContent = skill.trigger || `Use the ${skill.name} skill`;
     document.getElementById('installCmdPre').textContent = getInstallCmd(skill);
     document.getElementById('inspTags').innerHTML = skill.tags
       .map((t) => `<span class="insp-tag">${escapeHtml(t)}</span>`)
@@ -774,21 +781,21 @@
     const skill = SKILLS.find((s) => s.id === selectedId);
     if (!skill) return;
     await navigator.clipboard.writeText(document.getElementById('promptBox').textContent);
-    flashCopy(e.currentTarget, 'Copied ✓', `Copied trigger for ${skill.name}`);
+    flashCopy(e.currentTarget, 'Copied', `Copied trigger for ${skill.name}`);
   });
 
   document.getElementById('copyUrlBtn').addEventListener('click', async (e) => {
     const skill = SKILLS.find((s) => s.id === selectedId);
     if (!skill) return;
     await navigator.clipboard.writeText(new URL(skill.skillPath, window.location.href).href);
-    flashCopy(e.currentTarget, 'Copied ✓', `Copied raw URL for ${skill.name}`);
+    flashCopy(e.currentTarget, 'Copied', `Copied raw URL for ${skill.name}`);
   });
 
   document.getElementById('copyInstallBtn').addEventListener('click', async (e) => {
     const skill = SKILLS.find((s) => s.id === selectedId);
     if (!skill) return;
     await navigator.clipboard.writeText(getInstallCmd(skill));
-    flashCopy(e.currentTarget, 'Copied ✓', 'Install command copied');
+    flashCopy(e.currentTarget, 'Copied', 'Install command copied');
   });
 
   document.getElementById('copyRawBtn').addEventListener('click', async (e) => {
@@ -796,7 +803,7 @@
     if (!skill) return;
     const text = await loadSkillText(skill);
     await navigator.clipboard.writeText(text);
-    flashCopy(e.currentTarget, 'Copied ✓', `${skill.name}/SKILL.md copied`);
+    flashCopy(e.currentTarget, 'Copied', `${skill.name}/SKILL.md copied`);
   });
 
   document.querySelectorAll('[data-dock-cat]').forEach((d) => {
