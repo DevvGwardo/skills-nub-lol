@@ -17,25 +17,17 @@
     'Agents & Code': '#1d4ed8',
   };
 
-  const SKILL_EDGES = [
-    ['clone-site', 'dom-clone'],
-    ['clone-site', 'shader-extract'],
-    ['clone-site', 'remix-site'],
-    ['awwwards', 'jury'],
-    ['awwwards', 'ui-eval-loop'],
-    ['design-taste-frontend', 'ui-eval-loop'],
-    ['design-taste-frontend', 'nub-mascot'],
-    ['hyperframes', 'hyperframes-cli'],
-    ['hyperframes', 'hyperframes-registry'],
-    ['hyperframes', 'media-use'],
-    ['reverse-any-video', 'hyperframes'],
-    ['style-sampling', 'hyperframes'],
-    ['argon-pc-subagent', 'cua-driver'],
-    ['code-review', 'no-comments'],
-    ['code-review', 'poteto-mode'],
-    ['blueprint', 'ui-eval-loop'],
-    ['gemini-local-fs', 'code-review'],
-  ];
+  const SKILL_EDGES = [];
+  const edgeSeen = new Set();
+  SKILLS.forEach((s) => {
+    (s.related || []).forEach((target) => {
+      const key = [s.id, target].sort().join('::');
+      if (!edgeSeen.has(key)) {
+        edgeSeen.add(key);
+        SKILL_EDGES.push([s.id, target]);
+      }
+    });
+  });
 
   const CATEGORY_FALLBACKS = {
     'NubAgent': [
@@ -723,6 +715,8 @@
       'TypeScript': './assets/ui/icons/typescript.svg',
       'Node.js': './assets/ui/icons/nodejs.svg',
       'Markdown': './assets/ui/icons/md.svg',
+      'Design QA': './assets/ui/icons/figma.svg',
+      'Art Direction': './assets/ui/icons/figma.svg',
     };
     document.getElementById('inspTags').innerHTML = skill.tags
       .map((t) => {

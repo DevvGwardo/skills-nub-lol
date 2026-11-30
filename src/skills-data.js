@@ -16,7 +16,6 @@ window.NUB_SKILLS = [
       "agy CLI"
     ],
     "mood": "working",
-    "art": "./assets/skills/argon-pc-subagent.svg",
     "skillPath": "./skills/argon-pc-subagent/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/argon-pc-subagent/SKILL.md",
     "bytes": 5775,
@@ -24,7 +23,8 @@ window.NUB_SKILLS = [
     "tokensEst": 1013,
     "headings": 6,
     "codeBlocks": 2,
-    "trigger": "Check Gemini PC app status and run a high-thinking code review with Argon"
+    "trigger": "Check Gemini PC app status and run a high-thinking code review with Argon",
+    "related": []
   },
   {
     "id": "blueprint",
@@ -43,7 +43,6 @@ window.NUB_SKILLS = [
       "Reproducible"
     ],
     "mood": "curious",
-    "art": "./assets/skills/blueprint.svg",
     "skillPath": "./skills/blueprint/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/blueprint/SKILL.md",
     "bytes": 26378,
@@ -51,7 +50,8 @@ window.NUB_SKILLS = [
     "tokensEst": 5001,
     "headings": 14,
     "codeBlocks": 1,
-    "trigger": "Build a reproducible product and platform evidence report for this repo"
+    "trigger": "Build a reproducible product and platform evidence report for this repo",
+    "related": []
   },
   {
     "id": "nub-mascot",
@@ -70,7 +70,6 @@ window.NUB_SKILLS = [
       "Nub"
     ],
     "mood": "celebrate",
-    "art": "./assets/skills/nub-mascot.svg",
     "skillPath": "./skills/nub-mascot/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/nub-mascot/SKILL.md",
     "bytes": 3702,
@@ -78,7 +77,10 @@ window.NUB_SKILLS = [
     "tokensEst": 646,
     "headings": 6,
     "codeBlocks": 1,
-    "trigger": "Integrate the live @nub/mascot-engine v5 into this app with intro choreography"
+    "trigger": "Integrate the live @nub/mascot-engine v5 into this app with intro choreography",
+    "related": [
+      "ui-eval-loop"
+    ]
   },
   {
     "id": "ui-eval-loop",
@@ -97,7 +99,6 @@ window.NUB_SKILLS = [
       "Browser"
     ],
     "mood": "happy",
-    "art": "./assets/skills/ui-eval-loop.svg",
     "skillPath": "./skills/ui-eval-loop/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/ui-eval-loop/SKILL.md",
     "bytes": 3637,
@@ -105,7 +106,8 @@ window.NUB_SKILLS = [
     "tokensEst": 706,
     "headings": 4,
     "codeBlocks": 0,
-    "trigger": "Capture rendered screenshots at 1440px and 390px and fix any visual defects"
+    "trigger": "Capture rendered screenshots at 1440px and 390px and fix any visual defects",
+    "related": []
   },
   {
     "id": "awwwards",
@@ -124,7 +126,6 @@ window.NUB_SKILLS = [
       "Next.js"
     ],
     "mood": "celebrate",
-    "art": "./assets/skills/awwwards.svg",
     "skillPath": "./skills/awwwards/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/awwwards/SKILL.md",
     "bytes": 22923,
@@ -132,7 +133,10 @@ window.NUB_SKILLS = [
     "tokensEst": 4650,
     "headings": 14,
     "codeBlocks": 2,
-    "trigger": "Make me an Awwwards-caliber portfolio site with WebGL motion and visual QA"
+    "trigger": "Make me an Awwwards-caliber portfolio site with WebGL motion and visual QA",
+    "related": [
+      "jury"
+    ]
   },
   {
     "id": "clone-site",
@@ -151,7 +155,6 @@ window.NUB_SKILLS = [
       "Visual QA"
     ],
     "mood": "working",
-    "art": "./assets/skills/clone-site.svg",
     "skillPath": "./skills/clone-site/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/clone-site/SKILL.md",
     "bytes": 16620,
@@ -159,7 +162,13 @@ window.NUB_SKILLS = [
     "tokensEst": 3135,
     "headings": 11,
     "codeBlocks": 0,
-    "trigger": "Tear down this landing page into TEARDOWN.md and rebuild DOM + shaders locally"
+    "trigger": "Tear down this landing page into TEARDOWN.md and rebuild DOM + shaders locally",
+    "related": [
+      "blueprint",
+      "dom-clone",
+      "remix-site",
+      "shader-extract"
+    ]
   },
   {
     "id": "design-taste-frontend",
@@ -178,7 +187,6 @@ window.NUB_SKILLS = [
       "Craft"
     ],
     "mood": "happy",
-    "art": "./assets/skills/design-taste-frontend.svg",
     "skillPath": "./skills/design-taste-frontend/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/design-taste-frontend/SKILL.md",
     "bytes": 31351,
@@ -186,7 +194,10 @@ window.NUB_SKILLS = [
     "tokensEst": 6228,
     "headings": 9,
     "codeBlocks": 0,
-    "trigger": "Build a production landing page using tasteskill 2.5 deals and gate.mjs"
+    "trigger": "Build a production landing page using tasteskill 2.5 deals and gate.mjs",
+    "related": [
+      "code-review"
+    ]
   },
   {
     "id": "dom-clone",
@@ -205,7 +216,6 @@ window.NUB_SKILLS = [
       "Layout"
     ],
     "mood": "working",
-    "art": "./assets/skills/dom-clone.svg",
     "skillPath": "./skills/dom-clone/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/dom-clone/SKILL.md",
     "bytes": 8137,
@@ -213,7 +223,11 @@ window.NUB_SKILLS = [
     "tokensEst": 1592,
     "headings": 10,
     "codeBlocks": 0,
-    "trigger": "Extract exact getComputedStyle() layout, tokens, and markup from this section"
+    "trigger": "Extract exact getComputedStyle() layout, tokens, and markup from this section",
+    "related": [
+      "clone-site",
+      "shader-extract"
+    ]
   },
   {
     "id": "jury",
@@ -232,7 +246,6 @@ window.NUB_SKILLS = [
       "Scoring"
     ],
     "mood": "curious",
-    "art": "./assets/skills/jury.svg",
     "skillPath": "./skills/jury/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/jury/SKILL.md",
     "bytes": 8186,
@@ -240,7 +253,10 @@ window.NUB_SKILLS = [
     "tokensEst": 1811,
     "headings": 13,
     "codeBlocks": 2,
-    "trigger": "Score this live URL like an Awwwards jury across Design, Usability, and Performance"
+    "trigger": "Score this live URL like an Awwwards jury across Design, Usability, and Performance",
+    "related": [
+      "awwwards"
+    ]
   },
   {
     "id": "remix-site",
@@ -259,7 +275,6 @@ window.NUB_SKILLS = [
       "Tweak Panel"
     ],
     "mood": "celebrate",
-    "art": "./assets/skills/remix-site.svg",
     "skillPath": "./skills/remix-site/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/remix-site/SKILL.md",
     "bytes": 10607,
@@ -267,7 +282,11 @@ window.NUB_SKILLS = [
     "tokensEst": 2024,
     "headings": 8,
     "codeBlocks": 2,
-    "trigger": "Reskin this cloned teardown with our brand and generate 3 design directions"
+    "trigger": "Reskin this cloned teardown with our brand and generate 3 design directions",
+    "related": [
+      "clone-site",
+      "dom-clone"
+    ]
   },
   {
     "id": "shader-extract",
@@ -286,7 +305,6 @@ window.NUB_SKILLS = [
       "Shaders"
     ],
     "mood": "curious",
-    "art": "./assets/skills/shader-extract.svg",
     "skillPath": "./skills/shader-extract/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/shader-extract/SKILL.md",
     "bytes": 5643,
@@ -294,7 +312,11 @@ window.NUB_SKILLS = [
     "tokensEst": 1032,
     "headings": 6,
     "codeBlocks": 1,
-    "trigger": "Extract and locally replay the WebGL shader background from this page"
+    "trigger": "Extract and locally replay the WebGL shader background from this page",
+    "related": [
+      "clone-site",
+      "dom-clone"
+    ]
   },
   {
     "id": "hyperframes",
@@ -313,7 +335,6 @@ window.NUB_SKILLS = [
       "Motion"
     ],
     "mood": "celebrate",
-    "art": "./assets/skills/hyperframes.svg",
     "skillPath": "./skills/hyperframes/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/hyperframes/SKILL.md",
     "bytes": 7722,
@@ -321,7 +342,14 @@ window.NUB_SKILLS = [
     "tokensEst": 1553,
     "headings": 6,
     "codeBlocks": 0,
-    "trigger": "Create a 1080p HTML-rendered launch film in HyperFrames with audio mix"
+    "trigger": "Create a 1080p HTML-rendered launch film in HyperFrames with audio mix",
+    "related": [
+      "hyperframes-cli",
+      "hyperframes-registry",
+      "media-use",
+      "reverse-any-video",
+      "style-sampling"
+    ]
   },
   {
     "id": "hyperframes-cli",
@@ -340,7 +368,6 @@ window.NUB_SKILLS = [
       "Preview"
     ],
     "mood": "working",
-    "art": "./assets/skills/hyperframes-cli.svg",
     "skillPath": "./skills/hyperframes-cli/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/hyperframes-cli/SKILL.md",
     "bytes": 8102,
@@ -348,7 +375,12 @@ window.NUB_SKILLS = [
     "tokensEst": 1596,
     "headings": 8,
     "codeBlocks": 0,
-    "trigger": "Scaffold a new HyperFrames project, preview frames, and render to MP4"
+    "trigger": "Scaffold a new HyperFrames project, preview frames, and render to MP4",
+    "related": [
+      "hyperframes",
+      "hyperframes-registry",
+      "media-use"
+    ]
   },
   {
     "id": "hyperframes-registry",
@@ -367,7 +399,6 @@ window.NUB_SKILLS = [
       "3D"
     ],
     "mood": "happy",
-    "art": "./assets/skills/hyperframes-registry.svg",
     "skillPath": "./skills/hyperframes-registry/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/hyperframes-registry/SKILL.md",
     "bytes": 4761,
@@ -375,7 +406,10 @@ window.NUB_SKILLS = [
     "tokensEst": 896,
     "headings": 5,
     "codeBlocks": 1,
-    "trigger": "Browse hyperframes-registry blocks for kinetic type, charts, and CRT overlays"
+    "trigger": "Browse hyperframes-registry blocks for kinetic type, charts, and CRT overlays",
+    "related": [
+      "hyperframes"
+    ]
   },
   {
     "id": "media-use",
@@ -394,7 +428,6 @@ window.NUB_SKILLS = [
       "Assets"
     ],
     "mood": "curious",
-    "art": "./assets/skills/media-use.svg",
     "skillPath": "./skills/media-use/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/media-use/SKILL.md",
     "bytes": 5491,
@@ -402,7 +435,10 @@ window.NUB_SKILLS = [
     "tokensEst": 1162,
     "headings": 5,
     "codeBlocks": 1,
-    "trigger": "Generate voiceover, background score, and color grade for this HyperFrames cut"
+    "trigger": "Generate voiceover, background score, and color grade for this HyperFrames cut",
+    "related": [
+      "hyperframes"
+    ]
   },
   {
     "id": "reverse-any-video",
@@ -421,7 +457,6 @@ window.NUB_SKILLS = [
       "Motion"
     ],
     "mood": "working",
-    "art": "./assets/skills/reverse-any-video.svg",
     "skillPath": "./skills/reverse-any-video/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/reverse-any-video/SKILL.md",
     "bytes": 5469,
@@ -429,7 +464,11 @@ window.NUB_SKILLS = [
     "tokensEst": 1169,
     "headings": 4,
     "codeBlocks": 0,
-    "trigger": "Rebuild this reference video frame-by-frame as an editable HyperFrames project"
+    "trigger": "Rebuild this reference video frame-by-frame as an editable HyperFrames project",
+    "related": [
+      "hyperframes",
+      "media-use"
+    ]
   },
   {
     "id": "style-sampling",
@@ -448,7 +487,6 @@ window.NUB_SKILLS = [
       "Format"
     ],
     "mood": "happy",
-    "art": "./assets/skills/style-sampling.svg",
     "skillPath": "./skills/style-sampling/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/style-sampling/SKILL.md",
     "bytes": 5452,
@@ -456,7 +494,12 @@ window.NUB_SKILLS = [
     "tokensEst": 1190,
     "headings": 6,
     "codeBlocks": 1,
-    "trigger": "Make a new Animated Science Explainer episode in this proven video style"
+    "trigger": "Make a new Animated Science Explainer episode in this proven video style",
+    "related": [
+      "hyperframes",
+      "media-use",
+      "reverse-any-video"
+    ]
   },
   {
     "id": "code-review",
@@ -475,7 +518,6 @@ window.NUB_SKILLS = [
       "Diff"
     ],
     "mood": "working",
-    "art": "./assets/skills/code-review.svg",
     "skillPath": "./skills/code-review/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/code-review/SKILL.md",
     "bytes": 6810,
@@ -483,7 +525,8 @@ window.NUB_SKILLS = [
     "tokensEst": 1455,
     "headings": 7,
     "codeBlocks": 0,
-    "trigger": "Review this branch since main along both Standards and Spec axes"
+    "trigger": "Review this branch since main along both Standards and Spec axes",
+    "related": []
   },
   {
     "id": "gemini-local-fs",
@@ -502,7 +545,6 @@ window.NUB_SKILLS = [
       "Auto-Verify"
     ],
     "mood": "working",
-    "art": "./assets/skills/gemini-local-fs.svg",
     "skillPath": "./skills/gemini-local-fs/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/gemini-local-fs/SKILL.md",
     "bytes": 5972,
@@ -510,7 +552,8 @@ window.NUB_SKILLS = [
     "tokensEst": 1049,
     "headings": 7,
     "codeBlocks": 1,
-    "trigger": "Run an isolated Gemini local-FS worker in a git worktree with auto-verify"
+    "trigger": "Run an isolated Gemini local-FS worker in a git worktree with auto-verify",
+    "related": []
   },
   {
     "id": "no-comments",
@@ -529,7 +572,6 @@ window.NUB_SKILLS = [
       "Hygiene"
     ],
     "mood": "happy",
-    "art": "./assets/skills/no-comments.svg",
     "skillPath": "./skills/no-comments/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/no-comments/SKILL.md",
     "bytes": 2668,
@@ -537,7 +579,10 @@ window.NUB_SKILLS = [
     "tokensEst": 528,
     "headings": 3,
     "codeBlocks": 0,
-    "trigger": "Audit this diff for unnecessary comments and encode invariants into types/tests"
+    "trigger": "Audit this diff for unnecessary comments and encode invariants into types/tests",
+    "related": [
+      "poteto-mode"
+    ]
   },
   {
     "id": "poteto-mode",
@@ -556,7 +601,6 @@ window.NUB_SKILLS = [
       "Verified"
     ],
     "mood": "happy",
-    "art": "./assets/skills/poteto-mode.svg",
     "skillPath": "./skills/poteto-mode/SKILL.md",
     "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/poteto-mode/SKILL.md",
     "bytes": 11238,
@@ -564,6 +608,9 @@ window.NUB_SKILLS = [
     "tokensEst": 2286,
     "headings": 7,
     "codeBlocks": 0,
-    "trigger": "Work in poteto-mode: concise prose, simple code, and verified outputs only"
+    "trigger": "Work in poteto-mode: concise prose, simple code, and verified outputs only",
+    "related": [
+      "no-comments"
+    ]
   }
 ];
