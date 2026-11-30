@@ -1224,3 +1224,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--nub-pink-deep);
   border-color: rgba(217, 70, 128, 0.35);
 }
+
+.kbd-cmd { display: inline-flex; align-items: center; gap: 3px; }
+.term-title, .raw-meta-wrap { display: inline-flex; align-items: center; gap: 7px; }
+.insp-tag { display: inline-flex; align-items: center; gap: 6px; }

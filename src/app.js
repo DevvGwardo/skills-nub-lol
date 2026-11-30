@@ -215,11 +215,11 @@
 
   document.getElementById('brandLockup').addEventListener('click', () => {
     brandEngine.spinOnce(1);
-    reactMascot('happy', 'NubAgent', 'Click ▶ Simulate Run!', true);
+    reactMascot('happy', 'NubAgent', 'Click Preview Trace!', true);
   });
 
   document.getElementById('coreMascotCard').addEventListener('click', () => {
-    reactMascot('celebrate', 'Ready', 'Try Skill Graph or ⌘K', true);
+    reactMascot('celebrate', 'Ready', 'Try Skill Graph or Ctrl+K', true);
   });
 
   // 3) Markdown + Pipeline Extractor
@@ -517,7 +517,7 @@
     }
 
     chipsEl.innerHTML = list
-      .map((s) => `<span class="stack-chip">${escapeHtml(s.name)} <button type="button" data-rm="${escapeHtml(s.id)}" aria-label="Remove ${escapeHtml(s.name)}">×</button></span>`)
+      .map((s) => `<span class="stack-chip">${escapeHtml(s.name)} <button type="button" data-rm="${escapeHtml(s.id)}" aria-label="Remove ${escapeHtml(s.name)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>`)
       .join('');
     chipsEl.querySelectorAll('[data-rm]').forEach((b) => {
       b.addEventListener('click', () => {
@@ -715,8 +715,21 @@
 
     document.getElementById('promptBox').textContent = skill.trigger || `Use the ${skill.name} skill`;
     document.getElementById('installCmdPre').textContent = getInstallCmd(skill);
+    const TAG_ICONS = {
+      'Next.js': './assets/ui/icons/vercel.svg',
+      'Worktrees': './assets/ui/icons/git.svg',
+      'Git': './assets/ui/icons/git.svg',
+      'GitHub': './assets/ui/icons/github.svg',
+      'TypeScript': './assets/ui/icons/typescript.svg',
+      'Node.js': './assets/ui/icons/nodejs.svg',
+      'Markdown': './assets/ui/icons/md.svg',
+    };
     document.getElementById('inspTags').innerHTML = skill.tags
-      .map((t) => `<span class="insp-tag">${escapeHtml(t)}</span>`)
+      .map((t) => {
+        const ico = TAG_ICONS[t];
+        const img = ico ? `<img src="${ico}" width="13" height="13" alt="" aria-hidden="true" />` : '';
+        return `<span class="insp-tag">${img}${escapeHtml(t)}</span>`;
+      })
       .join('');
 
     const mdEl = document.getElementById('mdRender');

@@ -32,7 +32,7 @@
     <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open command palette">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       <span>Jump to any skill, tag, or command...</span>
-      <kbd>⌘K</kbd>
+      <kbd class="kbd-cmd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg>K</kbd>
     </button>
 
     <div class="os-top-actions">
@@ -81,7 +81,7 @@
             <div class="sidebar-mascot-host" id="coreMascotHost"></div>
             <div class="sidebar-mascot-speech">
               <span class="speech-tag" id="mascotMoodTag">NubAgent Ready</span>
-              <p id="mascotSpeech">Pick a skill or press ⌘K</p>
+              <p id="mascotSpeech">Pick a skill or press Ctrl+K</p>
             </div>
           </div>
 
@@ -164,7 +164,7 @@
                   </div>
                   <div class="terminal-card">
                     <div class="terminal-bar">
-                      <span>PowerShell / Bash</span>
+                      <span class="term-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> PowerShell / Bash</span>
                       <button type="button" class="copy-mini" id="copyInstallBtn">Copy</button>
                     </div>
                     <pre class="terminal-pre" id="installCmdPre"></pre>
@@ -207,7 +207,7 @@
             <!-- Panel 4: Raw Markdown Source -->
             <div class="insp-panel" id="panel-raw" role="tabpanel" hidden>
               <div class="raw-toolbar">
-                <span id="rawMeta">SKILL.md</span>
+                <span class="raw-meta-wrap"><img src="./assets/ui/icons/md.svg" width="16" height="16" alt="" aria-hidden="true" /><span id="rawMeta">SKILL.md</span></span>
                 <button type="button" class="copy-mini" id="copyRawBtn">Copy Full SKILL.md</button>
               </div>
               <pre class="raw-pre" id="rawPre">Loading...</pre>
@@ -241,8 +241,9 @@
       <span>Agents &amp; Code</span>
     </button>
     <span class="dock-sep" aria-hidden="true"></span>
-    <button type="button" class="dock-item" id="dockCmdBtn">
-      <span>⌘K</span>
+    <button type="button" class="dock-item" id="dockCmdBtn" aria-label="Command Palette">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg>
+      <span>K</span>
     </button>
   </nav>
 
