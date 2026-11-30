@@ -1,31 +1,40 @@
 (function () {
+  const { MascotEngine } = window.NubMascotEngine;
   const SKILLS = window.NUB_SKILLS || [];
   const CATEGORIES = ['All', 'NubAgent', 'Design & Web', 'Video & Motion', 'Agents & Code'];
-  const PAGE_SIZE = 6;
 
-  const CAT_ICONS = {
-    'NubAgent': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-    'Design & Web': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
-    'Video & Motion': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
-    'Agents & Code': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  const CATEGORY_FALLBACKS = {
+    'NubAgent': [
+      { name: 'Inspect Context & State', sub: 'Verify environment & assets' },
+      { name: 'Apply NubAgent Playbook', sub: 'Execute core skill rules' },
+      { name: 'Visual & Functional QA', sub: 'Verify rendered output' },
+    ],
+    'Design & Web': [
+      { name: 'Surface & Brand Recon', sub: 'Audit layout, tokens, & motion' },
+      { name: 'Build & Style Layers', sub: 'Compose typography & components' },
+      { name: 'Browser Visual Gate', sub: 'Check 1440 / 390 / 320' },
+    ],
+    'Video & Motion': [
+      { name: 'Scaffold Timeline', sub: 'Define composition & FPS' },
+      { name: 'Assemble Blocks & Media', sub: 'Registry blocks + audio mix' },
+      { name: 'Render & Frame-Check', sub: 'Verify output frame by frame' },
+    ],
+    'Agents & Code': [
+      { name: 'Bridge & Isolate', sub: 'Scope workspace or subagent' },
+      { name: 'Execute Review / Edit', sub: 'Apply rules cleanly' },
+      { name: 'Verify & Report', sub: 'Run checks before handoff' },
+    ],
   };
 
   let activeCategory = 'All';
+  let selectedId = SKILLS[0] ? SKILLS[0].id : null;
   let searchQuery = '';
-  let currentPage = 0;
+  let activeTab = 'overview';
+  let installTarget = 'agents';
+  const mdCache = new Map();
 
-  const tabsEl = document.getElementById('archiveTabs');
-  const pagerEl = document.getElementById('archivePager');
-  const gridEl = document.getElementById('skillsGrid');
-  const searchEl = document.getElementById('archiveSearch');
-
-  const skillModal = document.getElementById('skillModal');
-  const skillModalTitle = document.getElementById('skillModalTitle');
-  const skillModalKicker = document.getElementById('skillModalKicker');
-  const skillModalBody = document.getElementById('skillModalBody');
-  const rawSkillLink = document.getElementById('rawSkillLink');
-  const copySkillBtn = document.getElementById('copySkillBtn');
-  let activeModalText = '';
+  let cmdItems = [];
+  let cmdIdx = 0;
 
   function escapeHtml(str) {
     return String(str)
@@ -35,192 +44,749 @@
       .replace(/"/g, '&quot;');
   }
 
-  function shortSentence(str) {
-    const clean = String(str || '').replace(/\s+/g, ' ').trim();
-    const first = clean.split(/(?<=[.!?])\s+/)[0] || clean;
-    if (first.length <= 105) return first;
-    return first.slice(0, 102).trimEnd() + '...';
+  function slugify(str) {
+    return String(str)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
   }
 
-  async function openSkillModal(skill) {
-    skillModalTitle.textContent = skill.name;
-    skillModalKicker.textContent = `${skill.origin} · ${skill.category} · ${skill.lines} lines`;
-    rawSkillLink.href = skill.skillPath;
-    skillModalBody.textContent = 'Loading SKILL.md...';
-    activeModalText = '';
-    skillModal.hidden = false;
-    document.body.style.overflow = 'hidden';
+  // Toast Feedback
+  const toastEl = document.getElementById('osToast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 1800);
+  }
 
-    try {
-      const res = await fetch(skill.skillPath);
-      const text = await res.text();
-      activeModalText = text;
-      skillModalBody.textContent = text;
-    } catch {
-      skillModalBody.textContent = `Could not load ${skill.skillPath}.`;
+  // 1) Subtle Interactive Sky Canvas
+  const canvas = document.getElementById('skyCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let mouse = { x: -999, y: -999 };
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    particles = Array.from({ length: 36 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 1.5 + Math.random() * 2.5,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      pink: Math.random() > 0.72,
+    }));
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function drawSky() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+
+      const dx = mouse.x - p.x;
+      const dy = mouse.y - p.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 140) {
+        p.x -= dx * 0.004;
+        p.y -= dy * 0.004;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.pink ? 'rgba(255, 192, 216, 0.65)' : 'rgba(107, 177, 255, 0.55)';
+      ctx.fill();
     }
+    requestAnimationFrame(drawSky);
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    requestAnimationFrame(drawSky);
   }
 
-  function closeSkillModal() {
-    skillModal.hidden = true;
-    document.body.style.overflow = '';
+  // 2) Live MascotEngine Instances
+  function padSvg(engine, px) {
+    const svg = engine.getSvgElement();
+    if (!svg) return;
+    svg.style.overflow = 'visible';
+    svg.style.width = `${px}px`;
+    svg.style.height = `${px}px`;
+    svg.style.pointerEvents = 'none';
   }
 
-  document.getElementById('closeSkillModalBtn').addEventListener('click', closeSkillModal);
-  document.getElementById('skillModalBackdrop').addEventListener('click', closeSkillModal);
+  const brandEngine = new MascotEngine(document.getElementById('brandMascotHost'), {
+    px: 26,
+    idPrefix: 'os-brand',
+    seed: 19,
+    state: 'idle',
+    theme: 'light',
+    palette: 'classic',
+    orbs: false,
+  });
+  padSvg(brandEngine, 26);
 
-  copySkillBtn.addEventListener('click', async () => {
-    if (!activeModalText) return;
-    await navigator.clipboard.writeText(activeModalText);
-    copySkillBtn.textContent = 'Copied';
-    setTimeout(() => {
-      copySkillBtn.textContent = 'Copy SKILL.md';
-    }, 1400);
+  const coreHost = document.getElementById('coreMascotHost');
+  const coreEngine = new MascotEngine(coreHost, {
+    px: 50,
+    idPrefix: 'os-core',
+    seed: 7,
+    state: 'idle',
+    theme: 'light',
+    palette: 'classic',
+    orbs: true,
+  });
+  padSvg(coreEngine, 50);
+
+  const speechEl = document.getElementById('mascotSpeech');
+  const moodTagEl = document.getElementById('mascotMoodTag');
+  let coreTimer = null;
+
+  function reactMascot(state, tag, text, spin) {
+    if (coreTimer) clearTimeout(coreTimer);
+    coreEngine.setState(state);
+    brandEngine.setState(state);
+    if (spin) coreEngine.spinOnce(1);
+    else coreEngine.nudgeKeystroke();
+    moodTagEl.textContent = tag;
+    speechEl.textContent = text;
+    coreTimer = setTimeout(() => {
+      coreEngine.setState('idle');
+      brandEngine.setState('idle');
+    }, 1600);
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    const r = coreHost.getBoundingClientRect();
+    coreEngine.setLookTarget(
+      Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 240)),
+      Math.max(-1, Math.min(1, -(e.clientY - (r.top + r.height / 2)) / 220))
+    );
   });
 
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !skillModal.hidden) {
-      closeSkillModal();
-    }
+  document.getElementById('brandLockup').addEventListener('click', () => {
+    brandEngine.spinOnce(1);
+    reactMascot('happy', 'NubAgent', 'Click any skill or press ⌘K!', true);
   });
 
-  function renderTabs() {
-    tabsEl.innerHTML = '';
-    CATEGORIES.forEach((cat) => {
-      const count = cat === 'All' ? SKILLS.length : SKILLS.filter((s) => s.category === cat).length;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.role = 'tab';
-      btn.className = 'archive-tab' + (cat === activeCategory ? ' is-active' : '');
-      btn.setAttribute('aria-selected', String(cat === activeCategory));
-      btn.textContent = `${cat} (${count})`;
-      btn.addEventListener('click', () => {
-        activeCategory = cat;
-        currentPage = 0;
-        renderTabs();
-        renderGrid();
+  document.getElementById('coreMascotCard').addEventListener('click', () => {
+    reactMascot('celebrate', 'Ready', 'Use ↑ / ↓ keys to browse', true);
+  });
+
+  // 3) Full Markdown + Frontmatter + Pipeline Extractor
+  function parseFrontmatterAndBody(md) {
+    const m = md.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+    if (!m) return { fm: {}, body: md };
+    const fm = {};
+    const lines = m[1].split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const kv = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
+      if (!kv) continue;
+      const key = kv[1];
+      let val = kv[2].trim();
+      if (val === '>-' || val === '|' || val === '') {
+        const buf = [];
+        while (i + 1 < lines.length && /^[ \t]+/.test(lines[i + 1])) {
+          i++;
+          buf.push(lines[i].trim());
+        }
+        val = buf.join(' ');
+      }
+      fm[key] = val.replace(/^["']|["']$/g, '');
+    }
+    return { fm, body: md.slice(m[0].length) };
+  }
+
+  function extractPipelineFromMd(md, skill) {
+    const { body } = parseFrontmatterAndBody(md);
+    const lines = body.split(/\r?\n/);
+    const steps = [];
+    for (let i = 0; i < lines.length; i++) {
+      const h = lines[i].match(/^##\s+(.+)$/);
+      if (!h) continue;
+      const title = h[1].replace(/^\d+\.\s*/, '').trim();
+      let sub = '';
+      for (let j = i + 1; j < Math.min(lines.length, i + 8); j++) {
+        const l = lines[j].trim();
+        if (!l || l.startsWith('#') || l.startsWith('```') || l.startsWith('|')) continue;
+        sub = l.replace(/^[-*]\s+/, '').replace(/[*_`]/g, '');
+        break;
+      }
+      steps.push({
+        name: title,
+        sub: sub || skill.category,
+        anchor: `md-${slugify(h[1])}`,
       });
-      tabsEl.appendChild(btn);
-    });
+      if (steps.length >= 4) break;
+    }
+    if (steps.length >= 2) return steps;
+    return (CATEGORY_FALLBACKS[skill.category] || CATEGORY_FALLBACKS['NubAgent']).map((st) => ({
+      ...st,
+      anchor: null,
+    }));
   }
+
+  function inlineMd(s) {
+    return escapeHtml(s)
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  }
+
+  function renderMarkdown(md) {
+    const { fm, body } = parseFrontmatterAndBody(md);
+    let html = '';
+
+    const fmEntries = Object.entries(fm).filter(([k, v]) => v && !k.startsWith('hooks'));
+    if (fmEntries.length) {
+      html += '<div class="md-fm">';
+      for (const [k, v] of fmEntries.slice(0, 4)) {
+        html += `<div class="md-fm-row"><span class="md-fm-key">${escapeHtml(k)}</span><span class="md-fm-val">${escapeHtml(v)}</span></div>`;
+      }
+      html += '</div>';
+    }
+
+    const lines = body.split(/\r?\n/);
+    let inCode = false;
+    let codeLang = '';
+    let codeBuf = [];
+    let listType = null;
+    let tableRows = [];
+
+    function flushList() {
+      if (listType) {
+        html += `</${listType}>`;
+        listType = null;
+      }
+    }
+
+    function flushTable() {
+      if (!tableRows.length) return;
+      html += '<table><thead><tr>';
+      tableRows[0].forEach((cell) => { html += `<th>${inlineMd(cell)}</th>`; });
+      html += '</tr></thead><tbody>';
+      for (let r = 1; r < tableRows.length; r++) {
+        if (tableRows[r].every((c) => /^[-:\s]+$/.test(c))) continue;
+        html += '<tr>';
+        tableRows[r].forEach((cell) => { html += `<td>${inlineMd(cell)}</td>`; });
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+      tableRows = [];
+    }
+
+    for (const line of lines) {
+      if (line.startsWith('```')) {
+        flushList();
+        flushTable();
+        if (!inCode) {
+          inCode = true;
+          codeLang = line.slice(3).trim() || 'text';
+          codeBuf = [];
+        } else {
+          const codeText = codeBuf.join('\n');
+          html += `<div class="md-code-wrap"><div class="md-code-bar"><span>${escapeHtml(codeLang)}</span><button type="button" class="copy-mini" data-copy-code="${escapeHtml(codeText)}">Copy</button></div><pre><code>${escapeHtml(codeText)}</code></pre></div>`;
+          inCode = false;
+        }
+        continue;
+      }
+      if (inCode) {
+        codeBuf.push(line);
+        continue;
+      }
+
+      if (/^\|.*\|$/.test(line.trim())) {
+        flushList();
+        const cells = line.trim().slice(1, -1).split('|').map((c) => c.trim());
+        tableRows.push(cells);
+        continue;
+      } else {
+        flushTable();
+      }
+
+      if (/^---+$/.test(line.trim())) {
+        flushList();
+        html += '<hr />';
+        continue;
+      }
+
+      const hMatch = line.match(/^(#{1,6})\s+(.+)$/);
+      if (hMatch) {
+        flushList();
+        const lvl = hMatch[1].length;
+        const rawText = hMatch[2].trim();
+        const id = `md-${slugify(rawText)}`;
+        html += `<h${lvl} id="${id}">${inlineMd(rawText)}</h${lvl}>`;
+        continue;
+      }
+
+      if (line.startsWith('> ')) {
+        flushList();
+        html += `<blockquote>${inlineMd(line.slice(2))}</blockquote>`;
+        continue;
+      }
+
+      const ulMatch = line.match(/^[-*]\s+(.+)$/);
+      if (ulMatch) {
+        if (listType !== 'ul') { flushList(); html += '<ul>'; listType = 'ul'; }
+        html += `<li>${inlineMd(ulMatch[1])}</li>`;
+        continue;
+      }
+
+      const olMatch = line.match(/^\d+\.\s+(.+)$/);
+      if (olMatch) {
+        if (listType !== 'ol') { flushList(); html += '<ol>'; listType = 'ol'; }
+        html += `<li>${inlineMd(olMatch[1])}</li>`;
+        continue;
+      }
+
+      if (!line.trim()) {
+        flushList();
+        continue;
+      }
+
+      flushList();
+      html += `<p>${inlineMd(line)}</p>`;
+    }
+
+    flushList();
+    flushTable();
+    return html;
+  }
+
+  // 4) Sidebar, Dock, and Inspector Rendering
+  const packPillsEl = document.getElementById('packPills');
+  const treeEl = document.getElementById('skillTree');
+  const searchEl = document.getElementById('sidebarSearch');
 
   function getFiltered() {
     const q = searchQuery.trim().toLowerCase();
     return SKILLS.filter((s) => {
-      const catMatch = activeCategory === 'All' || s.category === activeCategory;
-      if (!catMatch) return false;
+      if (activeCategory !== 'All' && s.category !== activeCategory) return false;
       if (!q) return true;
       return (
         s.name.toLowerCase().includes(q) ||
         s.desc.toLowerCase().includes(q) ||
-        s.category.toLowerCase().includes(q) ||
         s.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
   }
 
-  function renderPager(totalPages) {
-    pagerEl.innerHTML = '';
-    if (totalPages <= 1) return;
-
-    const prev = document.createElement('button');
-    prev.type = 'button';
-    prev.className = 'btn btn--secondary';
-    prev.textContent = 'Prev';
-    prev.disabled = currentPage === 0;
-    prev.addEventListener('click', () => {
-      if (currentPage > 0) {
-        currentPage -= 1;
-        renderGrid();
-      }
+  function renderPackPills() {
+    packPillsEl.innerHTML = '';
+    CATEGORIES.forEach((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pack-pill' + (cat === activeCategory ? ' is-active' : '');
+      btn.textContent = cat;
+      btn.addEventListener('click', () => setCategory(cat));
+      packPillsEl.appendChild(btn);
     });
 
-    const label = document.createElement('span');
-    label.className = 'pager-label';
-    label.textContent = `${currentPage + 1} / ${totalPages}`;
-
-    const next = document.createElement('button');
-    next.type = 'button';
-    next.className = 'btn btn--secondary';
-    next.textContent = 'Next';
-    next.disabled = currentPage >= totalPages - 1;
-    next.addEventListener('click', () => {
-      if (currentPage < totalPages - 1) {
-        currentPage += 1;
-        renderGrid();
-      }
+    document.querySelectorAll('[data-dock-cat]').forEach((d) => {
+      d.classList.toggle('is-active', d.getAttribute('data-dock-cat') === activeCategory);
     });
-
-    pagerEl.appendChild(prev);
-    pagerEl.appendChild(label);
-    pagerEl.appendChild(next);
   }
 
-  function renderGrid() {
-    const list = getFiltered();
-    const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-    if (currentPage >= totalPages) currentPage = totalPages - 1;
-    renderPager(totalPages);
-
-    const slice = list.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
-    gridEl.innerHTML = '';
-
-    if (!slice.length) {
-      gridEl.innerHTML = '<p>No skills match that filter.</p>';
-      return;
+  function setCategory(cat) {
+    activeCategory = cat;
+    const pool = getFiltered();
+    if (pool.length && !pool.some((s) => s.id === selectedId)) {
+      selectedId = pool[0].id;
     }
+    renderPackPills();
+    renderTree();
+    renderInspector();
+  }
 
-    slice.forEach((skill) => {
-      const card = document.createElement('article');
-      card.className = 'skill-card';
-      const icon = CAT_ICONS[skill.category] || CAT_ICONS['NubAgent'];
-      card.innerHTML = `
-        <div class="skill-card__visual panel panel--inset" data-cat="${escapeHtml(skill.category)}" role="img" aria-label="${escapeHtml(skill.category)} skill icon">
-          <span class="skill-card__icon" aria-hidden="true">${icon}</span>
-          <span class="skill-card__meta">${escapeHtml(skill.origin)} · ${skill.lines}L</span>
-          <span class="skill-card__tier">${escapeHtml(skill.tier)}</span>
-        </div>
-        <h3 class="skill-card__title">${escapeHtml(skill.name)}</h3>
-        <p class="skill-card__desc">${escapeHtml(shortSentence(skill.desc))}</p>
-        <div class="skill-card__foot">
-          <button type="button" class="btn btn--secondary" data-open>Read SKILL.md</button>
-          <button type="button" class="skill-card__copy" data-copy>Copy URL</button>
-        </div>
+  function renderTree() {
+    const list = getFiltered();
+    treeEl.innerHTML = '';
+    document.getElementById('winStatusText').textContent = `${list.length} of ${SKILLS.length} skills`;
+
+    list.forEach((skill) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'option';
+      btn.className = 'tree-item' + (skill.id === selectedId ? ' is-selected' : '');
+      btn.setAttribute('aria-selected', String(skill.id === selectedId));
+      btn.innerHTML = `
+        <img class="tree-item-art" src="${escapeHtml(skill.art)}" alt="" width="26" height="26" loading="lazy" />
+        <span class="tree-item-name">${escapeHtml(skill.name)}</span>
+        <span class="tree-item-tier">${escapeHtml(skill.tier)}</span>
       `;
-
-      card.querySelector('[data-open]').addEventListener('click', () => openSkillModal(skill));
-      const copyBtn = card.querySelector('[data-copy]');
-      copyBtn.addEventListener('click', async () => {
-        const url = new URL(skill.skillPath, window.location.href).href;
-        await navigator.clipboard.writeText(url);
-        copyBtn.textContent = 'Copied URL';
-        setTimeout(() => {
-          copyBtn.textContent = 'Copy URL';
-        }, 1400);
-      });
-
-      gridEl.appendChild(card);
+      btn.addEventListener('click', () => selectSkill(skill, true));
+      treeEl.appendChild(btn);
     });
   }
+
+  function getInstallCmd(skill) {
+    const url = new URL(skill.skillPath, window.location.href).href;
+    const dirMap = {
+      agents: `~/.agents/skills/${skill.id}`,
+      claude: `~/.claude/skills/${skill.id}`,
+      nub: `~/.t3/userdata/.../config/skills/${skill.id}`,
+    };
+    const dir = dirMap[installTarget] || dirMap.agents;
+    return `mkdir -p ${dir}\ncurl -fsSL ${url} -o ${dir}/SKILL.md`;
+  }
+
+  async function loadSkillText(skill) {
+    if (mdCache.has(skill.id)) return mdCache.get(skill.id);
+    const res = await fetch(skill.skillPath);
+    const text = await res.text();
+    mdCache.set(skill.id, text);
+    return text;
+  }
+
+  function switchTab(tabName) {
+    activeTab = tabName;
+    document.querySelectorAll('.insp-tab').forEach((t) => {
+      const on = t.getAttribute('data-tab') === activeTab;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+    document.querySelectorAll('.insp-panel').forEach((p) => {
+      const on = p.id === `panel-${activeTab}`;
+      p.hidden = !on;
+      p.classList.toggle('is-active', on);
+    });
+  }
+
+  function renderPipelineSteps(steps) {
+    const flowEl = document.getElementById('pipelineFlow');
+    flowEl.innerHTML = steps
+      .map(
+        (st, i) => `
+      <button type="button" class="pipe-step" style="--i:${i}" ${st.anchor ? `data-anchor="${escapeHtml(st.anchor)}"` : ''}>
+        <span class="pipe-num">${i + 1}</span>
+        <span class="pipe-text">
+          <span class="pipe-title">${escapeHtml(st.name)}</span>
+          <span class="pipe-sub">${escapeHtml(st.sub)}</span>
+        </span>
+      </button>`
+      )
+      .join('');
+
+    flowEl.querySelectorAll('[data-anchor]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const anchor = btn.getAttribute('data-anchor');
+        switchTab('markdown');
+        const target = document.getElementById(anchor);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  async function renderInspector() {
+    const skill = SKILLS.find((s) => s.id === selectedId) || SKILLS[0];
+    if (!skill) return;
+
+    document.getElementById('winPathSlug').textContent = skill.id;
+    document.getElementById('inspArt').src = skill.art;
+    document.getElementById('inspTitle').textContent = skill.name;
+    document.getElementById('inspDesc').textContent = skill.desc;
+    document.getElementById('openRawLink').href = skill.skillPath;
+    document.getElementById('rawMeta').textContent = `${skill.id}/SKILL.md · ${skill.lines} lines`;
+
+    document.getElementById('inspBadges').innerHTML = `
+      <span class="insp-badge">${escapeHtml(skill.tier)}</span>
+      <span class="insp-badge insp-badge--pink">${escapeHtml(skill.origin)}</span>
+      <span class="insp-badge">${escapeHtml(skill.category)}</span>
+    `;
+
+    const firstPhrase = (skill.desc.split(/(?<=[.!?])\s+/)[0] || skill.desc).replace(/\.$/, '');
+    document.getElementById('promptBox').textContent = `Use the ${skill.name} skill — ${firstPhrase.charAt(0).toLowerCase() + firstPhrase.slice(1)}.`;
+
+    document.getElementById('installCmdPre').textContent = getInstallCmd(skill);
+    document.getElementById('inspTags').innerHTML = skill.tags
+      .map((t) => `<span class="insp-tag">${escapeHtml(t)}</span>`)
+      .join('');
+
+    const mdEl = document.getElementById('mdRender');
+    const rawEl = document.getElementById('rawPre');
+    mdEl.textContent = 'Loading SKILL.md...';
+    rawEl.textContent = 'Loading SKILL.md...';
+
+    try {
+      const text = await loadSkillText(skill);
+      if (selectedId === skill.id) {
+        renderPipelineSteps(extractPipelineFromMd(text, skill));
+        mdEl.innerHTML = renderMarkdown(text);
+        rawEl.textContent = text;
+
+        mdEl.querySelectorAll('[data-copy-code]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await navigator.clipboard.writeText(btn.getAttribute('data-copy-code'));
+            btn.textContent = 'Copied!';
+            showToast('Code block copied');
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+          });
+        });
+      }
+    } catch {
+      renderPipelineSteps((CATEGORY_FALLBACKS[skill.category] || CATEGORY_FALLBACKS['NubAgent']).map((st) => ({ ...st, anchor: null })));
+      mdEl.textContent = `Could not load ${skill.skillPath}.`;
+      rawEl.textContent = `Could not load ${skill.skillPath}.`;
+    }
+  }
+
+  function selectSkill(skill, spin) {
+    selectedId = skill.id;
+    renderTree();
+    renderInspector();
+    reactMascot(skill.mood || 'happy', skill.tier, `Inspecting ${skill.name}`, spin);
+  }
+
+  // Tabs
+  document.querySelectorAll('.insp-tab').forEach((tab) => {
+    tab.addEventListener('click', () => switchTab(tab.getAttribute('data-tab')));
+  });
+
+  // Target install pills
+  document.querySelectorAll('.target-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      installTarget = pill.getAttribute('data-target');
+      document.querySelectorAll('.target-pill').forEach((p) => {
+        p.classList.toggle('is-active', p.getAttribute('data-target') === installTarget);
+      });
+      const skill = SKILLS.find((s) => s.id === selectedId);
+      if (skill) document.getElementById('installCmdPre').textContent = getInstallCmd(skill);
+    });
+  });
+
+  // Copy actions
+  function flashCopy(btn, label, toastMsg) {
+    const prev = btn.textContent;
+    btn.textContent = label;
+    if (toastMsg) showToast(toastMsg);
+    setTimeout(() => { btn.textContent = prev; }, 1400);
+  }
+
+  document.getElementById('copyPromptBtn').addEventListener('click', async (e) => {
+    const skill = SKILLS.find((s) => s.id === selectedId);
+    if (!skill) return;
+    await navigator.clipboard.writeText(document.getElementById('promptBox').textContent);
+    flashCopy(e.currentTarget, 'Copied ✓', `Copied trigger for ${skill.name}`);
+    reactMascot('happy', 'Copied', `Trigger ready for ${skill.name}`, false);
+  });
+
+  document.getElementById('copyUrlBtn').addEventListener('click', async (e) => {
+    const skill = SKILLS.find((s) => s.id === selectedId);
+    if (!skill) return;
+    await navigator.clipboard.writeText(new URL(skill.skillPath, window.location.href).href);
+    flashCopy(e.currentTarget, 'Copied ✓', `Copied raw URL for ${skill.name}`);
+  });
+
+  document.getElementById('copyInstallBtn').addEventListener('click', async (e) => {
+    const skill = SKILLS.find((s) => s.id === selectedId);
+    if (!skill) return;
+    await navigator.clipboard.writeText(getInstallCmd(skill));
+    flashCopy(e.currentTarget, 'Copied ✓', 'Install command copied');
+  });
+
+  document.getElementById('copyRawBtn').addEventListener('click', async (e) => {
+    const skill = SKILLS.find((s) => s.id === selectedId);
+    if (!skill) return;
+    const text = await loadSkillText(skill);
+    await navigator.clipboard.writeText(text);
+    flashCopy(e.currentTarget, 'Copied ✓', `${skill.name}/SKILL.md copied`);
+  });
+
+  // Dock category clicks & auto-hide on scroll
+  document.querySelectorAll('[data-dock-cat]').forEach((d) => {
+    d.addEventListener('click', () => setCategory(d.getAttribute('data-dock-cat')));
+  });
+
+  const dockEl = document.querySelector('.os-dock');
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > lastY && y > 120) dockEl.classList.add('is-hidden-scroll');
+    else dockEl.classList.remove('is-hidden-scroll');
+    lastY = y;
+  }, { passive: true });
+
+  // Random skill
+  function pickRandom() {
+    const pool = getFiltered();
+    if (!pool.length) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    selectSkill(pick, true);
+  }
+  document.getElementById('randomSkillBtn').addEventListener('click', pickRandom);
 
   searchEl.addEventListener('input', (e) => {
     searchQuery = e.target.value;
-    currentPage = 0;
-    renderGrid();
+    renderTree();
   });
 
-  document.querySelectorAll('[data-filter-link]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const cat = link.getAttribute('data-filter-link');
-      if (CATEGORIES.includes(cat)) {
-        activeCategory = cat;
-        currentPage = 0;
-        renderTabs();
-        renderGrid();
-      }
+  // 5) Keyboard-Complete Cmd+K Palette
+  const cmdModal = document.getElementById('cmdModal');
+  const cmdInput = document.getElementById('cmdInput');
+  const cmdResults = document.getElementById('cmdResults');
+
+  function highlightMatch(text, q) {
+    if (!q) return escapeHtml(text);
+    const idx = text.toLowerCase().indexOf(q.toLowerCase());
+    if (idx === -1) return escapeHtml(text);
+    return (
+      escapeHtml(text.slice(0, idx)) +
+      `<mark>${escapeHtml(text.slice(idx, idx + q.length))}</mark>` +
+      escapeHtml(text.slice(idx + q.length))
+    );
+  }
+
+  function openCmd() {
+    cmdModal.hidden = false;
+    cmdInput.value = '';
+    cmdIdx = 0;
+    renderCmdResults('');
+    cmdInput.focus();
+  }
+  function closeCmd() {
+    cmdModal.hidden = true;
+  }
+
+  function updateCmdSelection() {
+    cmdResults.querySelectorAll('.cmd-row').forEach((row, idx) => {
+      const active = idx === cmdIdx;
+      row.classList.toggle('is-active', active);
+      if (active) row.scrollIntoView({ block: 'nearest' });
     });
+  }
+
+  function renderCmdResults(q) {
+    const query = q.trim().toLowerCase();
+    const matchedSkills = SKILLS.filter(
+      (s) =>
+        !query ||
+        s.name.toLowerCase().includes(query) ||
+        s.category.toLowerCase().includes(query) ||
+        s.tags.some((t) => t.toLowerCase().includes(query))
+    );
+
+    const actions = [
+      { id: 'act-random', label: 'Surprise Me (Random Skill)', meta: 'Action · R', run: () => pickRandom() },
+      { id: 'act-copy-trigger', label: 'Copy Active Skill Trigger', meta: 'Action', run: () => document.getElementById('copyPromptBtn').click() },
+      { id: 'act-copy-url', label: 'Copy Active Skill Raw URL', meta: 'Action', run: () => document.getElementById('copyUrlBtn').click() },
+    ].filter((a) => !query || a.label.toLowerCase().includes(query));
+
+    cmdItems = [];
+    cmdResults.innerHTML = '';
+
+    if (matchedSkills.length) {
+      const grp = document.createElement('div');
+      grp.className = 'cmd-group';
+      grp.textContent = 'Skills';
+      cmdResults.appendChild(grp);
+
+      matchedSkills.slice(0, 10).forEach((s) => {
+        const idx = cmdItems.length;
+        const run = () => {
+          closeCmd();
+          if (activeCategory !== 'All' && s.category !== activeCategory) {
+            activeCategory = 'All';
+            renderPackPills();
+          }
+          selectSkill(s, true);
+        };
+        cmdItems.push(run);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-row' + (idx === cmdIdx ? ' is-active' : '');
+        btn.innerHTML = `<span class="cmd-row-name">${highlightMatch(s.name, q.trim())}</span><span class="cmd-row-cat">${escapeHtml(s.category)} · ${escapeHtml(s.tier)}</span>`;
+        btn.addEventListener('mouseenter', () => { cmdIdx = idx; updateCmdSelection(); });
+        btn.addEventListener('click', run);
+        cmdResults.appendChild(btn);
+      });
+    }
+
+    if (actions.length) {
+      const grp = document.createElement('div');
+      grp.className = 'cmd-group';
+      grp.textContent = 'Quick Actions';
+      cmdResults.appendChild(grp);
+
+      actions.forEach((a) => {
+        const idx = cmdItems.length;
+        const run = () => { closeCmd(); a.run(); };
+        cmdItems.push(run);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-row' + (idx === cmdIdx ? ' is-active' : '');
+        btn.innerHTML = `<span class="cmd-row-name">${highlightMatch(a.label, q.trim())}</span><span class="cmd-row-cat">${escapeHtml(a.meta)}</span>`;
+        btn.addEventListener('mouseenter', () => { cmdIdx = idx; updateCmdSelection(); });
+        btn.addEventListener('click', run);
+        cmdResults.appendChild(btn);
+      });
+    }
+
+    if (!cmdItems.length) {
+      cmdResults.innerHTML = '<div class="cmd-empty">No matching skills or actions.</div>';
+    } else if (cmdIdx >= cmdItems.length) {
+      cmdIdx = 0;
+      updateCmdSelection();
+    }
+  }
+
+  document.getElementById('cmdTrigger').addEventListener('click', openCmd);
+  document.getElementById('dockCmdBtn').addEventListener('click', openCmd);
+  document.getElementById('cmdBackdrop').addEventListener('click', closeCmd);
+  cmdInput.addEventListener('input', (e) => {
+    cmdIdx = 0;
+    renderCmdResults(e.target.value);
   });
 
-  renderTabs();
-  renderGrid();
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdModal.hidden) openCmd();
+      else closeCmd();
+      return;
+    }
+    if (!cmdModal.hidden) {
+      if (e.key === 'Escape') {
+        closeCmd();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (cmdItems.length) { cmdIdx = (cmdIdx + 1) % cmdItems.length; updateCmdSelection(); }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (cmdItems.length) { cmdIdx = (cmdIdx - 1 + cmdItems.length) % cmdItems.length; updateCmdSelection(); }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (cmdItems[cmdIdx]) cmdItems[cmdIdx]();
+      }
+      return;
+    }
+
+    if (document.activeElement === searchEl) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const pool = getFiltered();
+      if (!pool.length) return;
+      const idx = pool.findIndex((s) => s.id === selectedId);
+      const next = (idx + (e.key === 'ArrowDown' ? 1 : -1) + pool.length) % pool.length;
+      selectSkill(pool[next], false);
+    } else if (e.key === 'r' || e.key === 'R') {
+      pickRandom();
+    }
+  });
+
+  renderPackPills();
+  renderTree();
+  renderInspector();
 })();

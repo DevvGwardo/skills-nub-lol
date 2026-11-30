@@ -8,7 +8,7 @@ window.NUB_SKILLS = [
     "tier": "CORE",
     "lines": 87,
     "typeLine": "NubAgent Skill · NubAgent",
-    "desc": ">-",
+    "desc": "Check whether the Gemini desktop app is running on this Windows PC and delegate tasks to Gemini 4 Argon (with low, medium, or high thinking level) using your Gemini subscription inside the Gemini desktop app (via cua-driver), with fallback to the Antigravity CLI (agy) when the desktop app window is closed or unavailable. Use when the user asks to check Gemini PC app status or delegate analysis, code review, or security audits to Argon.",
     "tags": [
       "Gemini 4 Argon",
       "Subagent",
@@ -113,7 +113,7 @@ window.NUB_SKILLS = [
     "tier": "WORKFLOW",
     "lines": 274,
     "typeLine": "Personal Skill · Design & Web",
-    "desc": ">-",
+    "desc": "Reverse-engineer and rebuild any website — including its WebGL/WebGPU/canvas shader effects — into a clean local codebase. Use this whenever the user wants to clone, replicate, rebuild, reverse-engineer, or copy a website or landing page, especially designy sites with animated/shader/3D hero backgrounds. This is the top-level coordinator: it does recon, classifies every page surface as DOM vs GPU-rendered, routes plain layout to the dom-clone sub-skill and shader surfaces to the shader-extract sub-skill, scaffolds a build target on demand, composites the two tracks, and runs automated visual QA. It also produces a human-readable TEARDOWN.md (stack, measured design system, every effect with its exact runtime params and how it works) — pass --analyze-only to stop there. Trigger on \"clone this site\", \"rebuild this page\", \"make a copy of this website\", \"reverse-engineer this landing page\", \"clone this but the background is some WebGL thing\", any pixel-accurate site reproduction, AND on analysis asks: \"how did they build this\", \"tear down this site\", \"site teardown\", \"break down this page\", \"what stack/animations does this site use\", \"how does this effect work\", \"website blueprint\", \"steal this website's design\", \"/site-teardown\". Provide one or more target URLs.",
     "tags": [
       "Recon",
       "Teardown",
@@ -134,7 +134,7 @@ window.NUB_SKILLS = [
     "tier": "PRO",
     "lines": 382,
     "typeLine": "Personal Skill · Design & Web",
-    "desc": ">-",
+    "desc": "tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs and real product UI (licensed stand-in photographs when the client has none; a product render only when the brief asks for 3D), a hero entrance and one or two dealt moments on every page, shader effects and scenes only on tech, gaming and software pages, quiet micro-interactions, and a checker and finish gate that enforce it in a real browser. Use this whenever you build, design, redesign, restyle, polish or review a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or \"AI-made\".",
     "tags": [
       "Anti-Slop",
       "Editorial",
@@ -155,7 +155,7 @@ window.NUB_SKILLS = [
     "tier": "WORKFLOW",
     "lines": 146,
     "typeLine": "Personal Skill · Design & Web",
-    "desc": ">-",
+    "desc": "Extract and rebuild the DOM/CSS layer of a web page — layout, typography, colors, spacing, real content, assets, and normal interactions — into clean components, section by section, from exact getComputedStyle() values rather than guesses. This is the DOM/CSS track: it deliberately does NOT handle WebGL/WebGPU/canvas shader surfaces (those go to shader-extract). Usually driven by the clone-site coordinator, but can be used directly when the user wants to rebuild a page's markup/styling and there are no GPU-rendered effects. Trigger on \"rebuild this section\", \"extract the CSS/layout\", \"clone the markup and styling of this page\", or the DOM half of a full site clone.",
     "tags": [
       "DOM/CSS",
       "ComputedStyle",
@@ -197,7 +197,7 @@ window.NUB_SKILLS = [
     "tier": "WORKFLOW",
     "lines": 197,
     "typeLine": "Personal Skill · Design & Web",
-    "desc": ">-",
+    "desc": "Turn a cloned (or any measured) website into YOUR site: re-skin it with your brand, copy, and assets; generate three deliberately different design directions as token/motion/shader overrides and render them side by side; then put a live tweak panel on the direction you pick. This is the step after /clone-site — it consumes the clone's TEARDOWN.md, tokens-*.json, motion.json, and site/ and never re-probes. Use when the user says \"/remix\", \"remix this clone\", \"make this mine\", \"re-skin this\", \"give me three versions of this site\", \"variations of this design\", \"add a tweak panel\", \"let me tune the colors/spacing/motion\", or has just approved a clone and wants to move from copying to owning. NOT for cloning (use /clone-site) and NOT for building a site from scratch.",
     "tags": [
       "Reskin",
       "Tokens",
@@ -218,7 +218,7 @@ window.NUB_SKILLS = [
     "tier": "WORKFLOW",
     "lines": 105,
     "typeLine": "Personal Skill · Design & Web",
-    "desc": ">-",
+    "desc": "Extract, reproduce, and locally replay a single WebGL / WebGPU / Canvas / shader / animated-3D visual effect from a web page — the GPU-rendered surface that DOM/CSS cloning is blind to. Use whenever a page has a WebGL/WebGPU/canvas shader background, animated 3D hero, generative gradient, particle field, or Unicorn Studio / Spline / Three.js effect that must be captured and rebuilt as a runnable local module. This is the GPU track of a site clone (driven by clone-site) but also stands alone. Trigger on \"extract this shader\", \"clone the WebGL background\", \"port this canvas effect\", \"rebuild this animated hero\", \"reproduce this Three.js scene locally\". NOT for ordinary DOM/CSS cloning (use dom-clone).",
     "tags": [
       "WebGL",
       "WebGPU",
@@ -365,7 +365,7 @@ window.NUB_SKILLS = [
     "tier": "PRO",
     "lines": 90,
     "typeLine": "Personal Skill · Agents & Code",
-    "desc": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \\\"review since X\\\".",
+    "desc": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\".",
     "tags": [
       "Standards",
       "Spec",
