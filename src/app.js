@@ -3,6 +3,13 @@
   const SKILLS = window.NUB_SKILLS || [];
   const CATEGORIES = ['All', 'NubAgent', 'Design & Web', 'Video & Motion', 'Agents & Code'];
 
+  const CAT_ICONS = {
+    'NubAgent': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    'Design & Web': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+    'Video & Motion': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+    'Agents & Code': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  };
+
   const CATEGORY_FALLBACKS = {
     'NubAgent': [
       { name: 'Inspect Context & State', sub: 'Verify environment & assets' },
@@ -225,7 +232,7 @@
       }
       steps.push({
         name: title,
-        sub: sub || skill.category,
+        sub: (sub || skill.category).replace(/:\s*$/, ''),
         anchor: `md-${slugify(h[1])}`,
       });
       if (steps.length >= 4) break;
@@ -422,8 +429,9 @@
       btn.role = 'option';
       btn.className = 'tree-item' + (skill.id === selectedId ? ' is-selected' : '');
       btn.setAttribute('aria-selected', String(skill.id === selectedId));
+      const icon = CAT_ICONS[skill.category] || CAT_ICONS['NubAgent'];
       btn.innerHTML = `
-        <img class="tree-item-art" src="${escapeHtml(skill.art)}" alt="" width="26" height="26" loading="lazy" />
+        <span class="tree-item-art" data-cat="${escapeHtml(skill.category)}" aria-hidden="true">${icon}</span>
         <span class="tree-item-name">${escapeHtml(skill.name)}</span>
         <span class="tree-item-tier">${escapeHtml(skill.tier)}</span>
       `;
@@ -440,7 +448,7 @@
       nub: `~/.t3/userdata/.../config/skills/${skill.id}`,
     };
     const dir = dirMap[installTarget] || dirMap.agents;
-    return `mkdir -p ${dir}\ncurl -fsSL ${url} -o ${dir}/SKILL.md`;
+    return `mkdir -p ${dir}\ncurl -fsSL ${url} \\\n  -o ${dir}/SKILL.md`;
   }
 
   async function loadSkillText(skill) {
@@ -495,20 +503,25 @@
     if (!skill) return;
 
     document.getElementById('winPathSlug').textContent = skill.id;
-    document.getElementById('inspArt').src = skill.art;
+    const inspArtEl = document.getElementById('inspArt');
+    inspArtEl.setAttribute('data-cat', skill.category);
+    inspArtEl.innerHTML = (CAT_ICONS[skill.category] || CAT_ICONS['NubAgent']).replace(/width="15" height="15"/g, 'width="24" height="24"');
     document.getElementById('inspTitle').textContent = skill.name;
     document.getElementById('inspDesc').textContent = skill.desc;
     document.getElementById('openRawLink').href = skill.skillPath;
     document.getElementById('rawMeta').textContent = `${skill.id}/SKILL.md · ${skill.lines} lines`;
 
+    const catBadge = skill.category !== skill.origin
+      ? `<span class="insp-badge">${escapeHtml(skill.category)}</span>`
+      : '';
     document.getElementById('inspBadges').innerHTML = `
       <span class="insp-badge">${escapeHtml(skill.tier)}</span>
       <span class="insp-badge insp-badge--pink">${escapeHtml(skill.origin)}</span>
-      <span class="insp-badge">${escapeHtml(skill.category)}</span>
+      ${catBadge}
+      <span class="insp-badge">${skill.lines} lines</span>
     `;
 
-    const firstPhrase = (skill.desc.split(/(?<=[.!?])\s+/)[0] || skill.desc).replace(/\.$/, '');
-    document.getElementById('promptBox').textContent = `Use the ${skill.name} skill — ${firstPhrase.charAt(0).toLowerCase() + firstPhrase.slice(1)}.`;
+    document.getElementById('promptBox').textContent = `Use the ${skill.name} skill on this workspace`;
 
     document.getElementById('installCmdPre').textContent = getInstallCmd(skill);
     document.getElementById('inspTags').innerHTML = skill.tags

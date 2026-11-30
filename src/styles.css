@@ -153,7 +153,7 @@ a { color: inherit; text-decoration: none; }
   z-index: 5;
   max-width: 1380px;
   margin: 0 auto;
-  padding: 8px 24px 88px;
+  padding: 6px 24px 76px;
 }
 
 .os-window {
@@ -165,7 +165,7 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 168px);
+  min-height: calc(100vh - 156px);
 }
 
 .win-titlebar {
@@ -383,10 +383,10 @@ a { color: inherit; text-decoration: none; }
 
 /* ═══ Right Inspector ═══ */
 .inspector {
-  padding: 24px 28px;
+  padding: 20px 26px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   min-width: 0;
   background: #ffffff;
 }
@@ -627,7 +627,8 @@ a { color: inherit; text-decoration: none; }
   font-size: 12px;
   line-height: 1.6;
   white-space: pre-wrap;
-  word-break: break-all;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .insp-tags { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -793,9 +794,9 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 720px) {
   .os-topbar { flex-wrap: wrap; padding: 12px 16px; }
   .cmd-trigger { order: 3; max-width: 100%; width: 100%; }
-  .os-workspace { padding: 8px 14px 86px; }
+  .os-workspace { padding: 8px 14px 24px; }
   .inspector { padding: 18px 16px; }
-  .os-dock { max-width: calc(100vw - 20px); overflow-x: auto; }
+  .os-dock { display: none; }
   .win-path { display: none; }
 }
 
@@ -805,11 +806,17 @@ a { color: inherit; text-decoration: none; }
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  object-fit: cover;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #eef4ff 0%, #dbeaff 100%);
+  color: var(--nub-blue-deep);
   border: 1px solid var(--nub-border-strong);
   box-shadow: 0 6px 18px rgba(47, 126, 216, 0.14);
   flex-shrink: 0;
 }
+.insp-art[data-cat="Design & Web"] { background: linear-gradient(135deg, #fff1f6 0%, #ffe0ec 100%); color: var(--nub-pink-deep); }
+.insp-art[data-cat="Video & Motion"] { background: linear-gradient(135deg, #eef8ff 0%, #d6efff 100%); color: #0284c7; }
+.insp-art[data-cat="Agents & Code"] { background: linear-gradient(135deg, #eef2ff 0%, #dce4ff 100%); color: #1d4ed8; }
 
 .insp-title {
   font-family: var(--font-sans);
@@ -846,10 +853,16 @@ a { color: inherit; text-decoration: none; }
   width: 26px;
   height: 26px;
   border-radius: 7px;
-  object-fit: cover;
+  display: grid;
+  place-items: center;
+  background: var(--nub-bg);
+  color: var(--nub-blue-deep);
   border: 1px solid var(--nub-border);
   flex-shrink: 0;
 }
+.tree-item-art[data-cat="Design & Web"] { background: #fff1f6; color: var(--nub-pink-deep); }
+.tree-item-art[data-cat="Video & Motion"] { background: #eef8ff; color: #0284c7; }
+.tree-item-art[data-cat="Agents & Code"] { background: #eef2ff; color: #1d4ed8; }
 
 .tree-item-name { flex: 1; }
 
