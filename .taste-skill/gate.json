@@ -1,0 +1,779 @@
+{
+ "start": "2026-11-30T18:08:11.830Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-30T18:12:20.018Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 44,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-30T18:16:04.935Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 18,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-30T18:18:48.100Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 10,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "url": null,
+  "root": "dist",
+  "kind": "software",
+  "category": "agent skills archive",
+  "primary": "Browse skills",
+  "rounds": 3,
+  "start": "2026-11-30T18:08:11.830Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "f4b6a94fb65ef027:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "f4b6a94fb65ef027",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "cut-text",
+    "where": "div.d-win__body > div.convo > div.d-chat > div.d-tool \"Reading SKILL.md · graphite-safety-orang\"",
+    "msg": "cut 15px at the bottom by the overflow of section.hero.hero--centred > div.wrap > div.hero-text > div.hero__window",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.d-win__body > div.convo > div.d-chat > div.d-tool \"Reading SKILL.md · graphite-safety-orang\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#archive \"Twenty-one skills in four packs. Click a\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#archive \"Twenty-one skills in four packs. Click a\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div#skillsGrid > article.skill-card:nth-of-type(1) > div.skill-card__visual.panel > span.skill-card__meta \"NubAgent · 87L\"",
+    "msg": "body text over a effect reads at 4.1:1 at its worst tenth (needs 4.5:1) (and 5 more like it: \"NubAgent · 374L\", \"NubAgent · 64L\", \"NubAgent · 55L\", \"Personal · 358L\", ...)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div#skillsGrid > article.skill-card:nth-of-type(1) > div.skill-card__visual.panel > span.skill-card__meta \"NubAgent · 87L\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.wrap > div.hero-text > div.hero__c > p.hero__lead \"Portable SKILL.md playbooks for frontend\"",
+    "msg": "body text in #486891 on #eef4ff reads 5.19:1 (needs 7:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.wrap > div.hero-text > div.hero__c > p.hero__lead \"Portable SKILL.md playbooks for frontend\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.ly-piece.d-win:nth-of-type(2) > div.d-win__body:nth-of-type(2) > div.convo:nth-of-type(2) > button.ui-pause.loop-pause \"Pause animation\"",
+    "msg": "Tab stop 12, button \"Pause animation\": its focus change is faint: 2.82:1 against the ground, 3:1 needed",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.ly-piece.d-win:nth-of-type(2) > div.d-win__body:nth-of-type(2) > div.convo:nth-of-type(2) > button.ui-pause.loop-pause \"Pause animation\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(2) \"DTdesign-taste-frontend381LAnti-slop lay\"",
+    "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(2) \"DTdesign-taste-frontend381LAnti-slop lay\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(3) \"NMnub-mascot64LMascotEngine v5 choreogra\"",
+    "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(3) \"NMnub-mascot64LMascotEngine v5 choreogra\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(4) \"HFhyperframes80LHTML-to-video render con\"",
+    "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(4) \"HFhyperframes80LHTML-to-video render con\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.at-rise.fit > div.install-terminal > pre.install-code > code \"# Pull a skill into your agent's local f\"",
+    "msg": "cut 4px at the bottom by the overflow of div#install > div.span-6.panel",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.at-rise.fit > div.install-terminal > pre.install-code > code \"# Pull a skill into your agent's local f\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#archive section.section \"Twenty-one skills in four packs.\"",
+    "msg": "1813px, 2.15 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#archive section.section \"Twenty-one skills in four packs.\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "cut-text",
+    "where": "strong.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(1) \"2\"",
+    "msg": "cut 7px at the top by the overflow of div.grid.stat-cards > article.card.card--row:nth-of-type(1) > strong.mo-cr > span.mo-cr__col:nth-of-type(1) (inside a held section or scroll scene, whose motion --quick does not check) (and 4 more like it: \"1\", \"4\", \"5\", \"0\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "strong.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(2) \"3\"",
+    "msg": "cut 44px at the bottom by the overflow of div.grid.stat-cards > article.card.card--row:nth-of-type(1) > strong.mo-cr > span.mo-cr__col:nth-of-type(1) (inside a held section or scroll scene, whose motion --quick does not check) (and 4 more like it: \"2\", \"5\", \"6\", \"1\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "strong.mo-cr > span.mo-cr__col > span.mo-cr__strip > span:nth-of-type(1) \"4\"",
+    "msg": "cut 7px at the top by the overflow of div.grid.stat-cards > article.card.card--row:nth-of-type(2) > strong.mo-cr > span.mo-cr__col (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "strong.mo-cr > span.mo-cr__col > span.mo-cr__strip > span:nth-of-type(2) \"5\"",
+    "msg": "cut 44px at the bottom by the overflow of div.grid.stat-cards > article.card.card--row:nth-of-type(2) > strong.mo-cr > span.mo-cr__col (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#workflows > div.wrap > div.grid.stat-cards \"2 3 4 5 6 7 8 9 0 1 2 1 2 3 4 5 6 7 8 9 \"",
+    "msg": "starts an animation (1.4 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-cr__strip (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div#skillsGrid > article.skill-card:nth-of-type(1) > h3.skill-card__title \"argon-pc-subagent\"",
+    "msg": "the card title \"argon-pc-subagent\" names no product, part, place or section (6 card titles like it) (and 5 more like it: \"blueprint\", \"nub-mascot\", \"ui-eval-loop\", \"awwwards\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "div#archivePager > button.btn.btn--secondary:nth-of-type(1) \"Prev\"",
+    "msg": "\"Prev\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Next\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "strong.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(9) \"0\"",
+    "msg": "large text over a effect reads at 1.4:1 at its worst tenth (needs 3:1), on a busy ground (inside a held section or scroll scene, whose motion --quick does not check) (and 2 more like it: \"9\", \"1\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "busy-ground",
+    "where": "strong.mo-cr > span.mo-cr__col:nth-of-type(1) > span.mo-cr__strip > span:nth-of-type(4) \"5\"",
+    "msg": "text over a busy part of a effect (its luminance varies by 0.25 under the words) (inside a held section or scroll scene, whose motion --quick does not check) (and 11 more like it: \"4\", \"7\", \"7\", \"8\", ...)",
+    "fix": "move the text to a calm part of the picture, or put it on a panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#format / footer.footer.closing",
+    "msg": "uneven space at the edge of a band: 306px outside its edge, 113px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Archive\"",
+    "msg": "\"Archive\" opens a section headed \"Twenty-one skills in four packs. Click any card to\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1) \"NubAgentCore mascot, blueprint & eval lo\"",
+    "msg": "\"NubAgentCore mascot, blueprint & eval lo\" opens a section headed \"Twenty-one skills in four packs. Click any card to\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2) \"Design & WebAwwwards, jury, clone & shad\"",
+    "msg": "\"Design & WebAwwwards, jury, clone & shad\" opens a section headed \"Twenty-one skills in four packs. Click any card to\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1) \"Video & MotionHyperFrames, audio & style\"",
+    "msg": "\"Video & MotionHyperFrames, audio & style\" opens a section headed \"Twenty-one skills in four packs. Click any card to\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2) \"Agents & CodeCode review, cua-driver & l\"",
+    "msg": "\"Agents & CodeCode review, cua-driver & l\" opens a section headed \"Twenty-one skills in four packs. Click any card to\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Workflows\"",
+    "msg": "\"Workflows\" opens a section headed \"One skill routes into the next. Playbooks chain cl\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Format\"",
+    "msg": "\"Format\" opens a section headed \"Plain Markdown with YAML triggers. Drop into any a\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1) \"NubAgentCore mascot, blueprint\"",
+    "msg": "4 entries of one menu go to the same place (#archive): \"NubAgentCore mascot, blueprint\", \"Design & WebAwwwards, jury, cl\", \"Video & MotionHyperFrames, aud\", \"Agents & CodeCode review, cua-\"",
+    "fix": "give each menu entry its own target (its section, its tab, its page), or show fewer entries",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Browse skills\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right) (and 1 more like it: \"Browse skills\")",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#archive \"Twenty-one skills in four packs. Click a\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Twenty-one skills in fou\" 111); 59 words a screen across the page (235 words in 4 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--secondary \"View GitHub\"",
+    "msg": "the button \"View GitHub\" (#dce4f3) stands only 1.15:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div#archivePager > button.btn.btn--secondary:nth-of-type(1) \"Prev\"",
+    "msg": "the button \"Prev\" (#dce4f3) stands only 1.15:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div#archivePager > button.btn.btn--secondary:nth-of-type(2) \"Next\"",
+    "msg": "the button \"Next\" (#dce4f3) stands only 1.15:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div#skillsGrid > article.skill-card:nth-of-type(1) > div.skill-card__foot > button.btn.btn--secondary \"Read SKILL.md\"",
+    "msg": "the button \"Read SKILL.md\" (#dce4f3) stands only 1.27:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div#skillsGrid > article.skill-card:nth-of-type(2) > div.skill-card__foot > button.btn.btn--secondary \"Read SKILL.md\"",
+    "msg": "the button \"Read SKILL.md\" (#dce4f3) stands only 1.28:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div#skillsGrid > article.skill-card:nth-of-type(3) > div.skill-card__foot > button.btn.btn--secondary \"Read SKILL.md\"",
+    "msg": "the button \"Read SKILL.md\" (#dce4f3) stands only 1.28:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div#skillsGrid > article.skill-card:nth-of-type(4) > div.skill-card__foot > button.btn.btn--secondary \"Read SKILL.md\"",
+    "msg": "the button \"Read SKILL.md\" (#dce4f3) stands only 1.27:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div#skillsGrid > article.skill-card:nth-of-type(5) > div.skill-card__foot > button.btn.btn--secondary \"Read SKILL.md\"",
+    "msg": "the button \"Read SKILL.md\" (#dce4f3) stands only 1.27:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div#skillsGrid > article.skill-card:nth-of-type(6) > div.skill-card__foot > button.btn.btn--secondary \"Read SKILL.md\"",
+    "msg": "the button \"Read SKILL.md\" (#dce4f3) stands only 1.27:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-order",
+    "where": "div.closing__links:nth-of-type(2) > div.grid:nth-of-type(1) > div.span-2.start-7:nth-of-type(2) > h4 \"Packs\"",
+    "msg": "\"Packs\" is an h4 after an h2: a level is skipped (in the header or footer)",
+    "fix": "step down one level at a time (h1, h2, h3): change the tag, not the look; a footer's column heads are h3",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2) \"browse skills\"",
+    "msg": "\"browse skills\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#format \"Plain Markdown with YAML triggers. Drop \"",
+    "msg": "the content fills 53.3% of the section's height (481 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div#archiveTabs > button.archive-tab:nth-of-type(1) \"All (21)\"",
+    "msg": "a 72x36px tap target (and 4 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.at-rise.fit > div.d-pane > div.d-legend > span:nth-of-type(4) \"Agents & Code 4\"",
+    "msg": "cut 8px at the bottom by the overflow of div.wrap > div.grid.stat-cards > article.card.card--row:nth-of-type(1) > div.panel.panel--inset (inside a held section or scroll scene, whose motion --quick does not check) (and 1 more like it: \"4\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"21 / 4 / 450\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 100,
+   "layout": 5
+  }
+ },
+ "open": [
+  {
+   "check": "cut-text",
+   "where": "div.d-win__body > div.convo > div.d-chat > div.d-tool \"Reading SKILL.md · graphite-safety-orang\"",
+   "msg": "cut 15px at the bottom by the overflow of section.hero.hero--centred > div.wrap > div.hero-text > div.hero__window",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.d-win__body > div.convo > div.d-chat > div.d-tool \"Reading SKILL.md · graphite-safety-orang\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#archive \"Twenty-one skills in four packs. Click a\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#archive \"Twenty-one skills in four packs. Click a\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div#skillsGrid > article.skill-card:nth-of-type(1) > div.skill-card__visual.panel > span.skill-card__meta \"NubAgent · 87L\"",
+   "msg": "body text over a effect reads at 4.1:1 at its worst tenth (needs 4.5:1) (and 5 more like it: \"NubAgent · 374L\", \"NubAgent · 64L\", \"NubAgent · 55L\", \"Personal · 358L\", ...)",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div#skillsGrid > article.skill-card:nth-of-type(1) > div.skill-card__visual.panel > span.skill-card__meta \"NubAgent · 87L\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.wrap > div.hero-text > div.hero__c > p.hero__lead \"Portable SKILL.md playbooks for frontend\"",
+   "msg": "body text in #486891 on #eef4ff reads 5.19:1 (needs 7:1)",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.wrap > div.hero-text > div.hero__c > p.hero__lead \"Portable SKILL.md playbooks for frontend\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.ly-piece.d-win:nth-of-type(2) > div.d-win__body:nth-of-type(2) > div.convo:nth-of-type(2) > button.ui-pause.loop-pause \"Pause animation\"",
+   "msg": "Tab stop 12, button \"Pause animation\": its focus change is faint: 2.82:1 against the ground, 3:1 needed",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.ly-piece.d-win:nth-of-type(2) > div.d-win__body:nth-of-type(2) > div.convo:nth-of-type(2) > button.ui-pause.loop-pause \"Pause animation\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(2) \"DTdesign-taste-frontend381LAnti-slop lay\"",
+   "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(2) \"DTdesign-taste-frontend381LAnti-slop lay\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(3) \"NMnub-mascot64LMascotEngine v5 choreogra\"",
+   "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(3) \"NMnub-mascot64LMascotEngine v5 choreogra\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(4) \"HFhyperframes80LHTML-to-video render con\"",
+   "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(4) \"HFhyperframes80LHTML-to-video render con\""
+   ]
+  },
+  {
+   "check": "cut-text",
+   "where": "div.at-rise.fit > div.install-terminal > pre.install-code > code \"# Pull a skill into your agent's local f\"",
+   "msg": "cut 4px at the bottom by the overflow of div#install > div.span-6.panel",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.at-rise.fit > div.install-terminal > pre.install-code > code \"# Pull a skill into your agent's local f\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#archive section.section \"Twenty-one skills in four packs.\"",
+   "msg": "1813px, 2.15 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#archive section.section \"Twenty-one skills in four packs.\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 37,
+ "at": "2026-11-30T18:18:48.101Z",
+ "openTold": true
+}
