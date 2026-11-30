@@ -10,6 +10,33 @@
     'Agents & Code': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
   };
 
+  const CAT_COLORS = {
+    'NubAgent': '#2f7ed8',
+    'Design & Web': '#d94680',
+    'Video & Motion': '#0284c7',
+    'Agents & Code': '#1d4ed8',
+  };
+
+  const SKILL_EDGES = [
+    ['clone-site', 'dom-clone'],
+    ['clone-site', 'shader-extract'],
+    ['clone-site', 'remix-site'],
+    ['awwwards', 'jury'],
+    ['awwwards', 'ui-eval-loop'],
+    ['design-taste-frontend', 'ui-eval-loop'],
+    ['design-taste-frontend', 'nub-mascot'],
+    ['hyperframes', 'hyperframes-cli'],
+    ['hyperframes', 'hyperframes-registry'],
+    ['hyperframes', 'media-use'],
+    ['reverse-any-video', 'hyperframes'],
+    ['style-sampling', 'hyperframes'],
+    ['argon-pc-subagent', 'cua-driver'],
+    ['code-review', 'no-comments'],
+    ['code-review', 'poteto-mode'],
+    ['blueprint', 'ui-eval-loop'],
+    ['gemini-local-fs', 'code-review'],
+  ];
+
   const CATEGORY_FALLBACKS = {
     'NubAgent': [
       { name: 'Inspect Context & State', sub: 'Verify environment & assets' },
@@ -33,15 +60,38 @@
     ],
   };
 
+  // Parse initial hash (#skill=...&tab=...)
+  function readHash() {
+    const h = window.location.hash.replace(/^#/, '');
+    const params = new URLSearchParams(h);
+    return {
+      skill: params.get('skill'),
+      tab: params.get('tab'),
+    };
+  }
+  const initHash = readHash();
+
   let activeCategory = 'All';
-  let selectedId = SKILLS[0] ? SKILLS[0].id : null;
+  let selectedId = (initHash.skill && SKILLS.some((s) => s.id === initHash.skill))
+    ? initHash.skill
+    : (SKILLS[0] ? SKILLS[0].id : null);
   let searchQuery = '';
-  let activeTab = 'overview';
+  let activeTab = ['overview', 'graph', 'markdown', 'raw'].includes(initHash.tab) ? initHash.tab : 'overview';
   let installTarget = 'agents';
   const mdCache = new Map();
+  const stackIds = new Set(['nub-mascot', 'design-taste-frontend', 'ui-eval-loop'].filter((id) => SKILLS.some((s) => s.id === id)));
 
   let cmdItems = [];
   let cmdIdx = 0;
+  let simTimers = [];
+  let currentSteps = [];
+
+  function syncHash() {
+    const next = `#skill=${encodeURIComponent(selectedId)}&tab=${encodeURIComponent(activeTab)}`;
+    if (window.location.hash !== next) {
+      history.replaceState(null, '', next);
+    }
+  }
 
   function escapeHtml(str) {
     return String(str)
@@ -52,25 +102,19 @@
   }
 
   function slugify(str) {
-    return String(str)
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
+    return String(str).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
 
-  // Toast Feedback
   const toastEl = document.getElementById('osToast');
   let toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.hidden = false;
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 1800);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 1800);
   }
 
-  // 1) Subtle Interactive Sky Canvas
+  // 1) Interactive Sky Canvas
   const canvas = document.getElementById('skyCanvas');
   const ctx = canvas.getContext('2d');
   let particles = [];
@@ -120,7 +164,7 @@
     requestAnimationFrame(drawSky);
   }
 
-  // 2) Live MascotEngine Instances
+  // 2) Live MascotEngine
   function padSvg(engine, px) {
     const svg = engine.getSvgElement();
     if (!svg) return;
@@ -131,25 +175,13 @@
   }
 
   const brandEngine = new MascotEngine(document.getElementById('brandMascotHost'), {
-    px: 26,
-    idPrefix: 'os-brand',
-    seed: 19,
-    state: 'idle',
-    theme: 'light',
-    palette: 'classic',
-    orbs: false,
+    px: 26, idPrefix: 'os-brand', seed: 19, state: 'idle', theme: 'light', palette: 'classic', orbs: false,
   });
   padSvg(brandEngine, 26);
 
   const coreHost = document.getElementById('coreMascotHost');
   const coreEngine = new MascotEngine(coreHost, {
-    px: 50,
-    idPrefix: 'os-core',
-    seed: 7,
-    state: 'idle',
-    theme: 'light',
-    palette: 'classic',
-    orbs: true,
+    px: 50, idPrefix: 'os-core', seed: 7, state: 'idle', theme: 'light', palette: 'classic', orbs: true,
   });
   padSvg(coreEngine, 50);
 
@@ -183,14 +215,14 @@
 
   document.getElementById('brandLockup').addEventListener('click', () => {
     brandEngine.spinOnce(1);
-    reactMascot('happy', 'NubAgent', 'Click any skill or press ⌘K!', true);
+    reactMascot('happy', 'NubAgent', 'Click ▶ Simulate Run!', true);
   });
 
   document.getElementById('coreMascotCard').addEventListener('click', () => {
-    reactMascot('celebrate', 'Ready', 'Use ↑ / ↓ keys to browse', true);
+    reactMascot('celebrate', 'Ready', 'Try Skill Graph or ⌘K', true);
   });
 
-  // 3) Full Markdown + Frontmatter + Pipeline Extractor
+  // 3) Markdown + Pipeline Extractor
   function parseFrontmatterAndBody(md) {
     const m = md.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
     if (!m) return { fm: {}, body: md };
@@ -255,7 +287,6 @@
   function renderMarkdown(md) {
     const { fm, body } = parseFrontmatterAndBody(md);
     let html = '';
-
     const fmEntries = Object.entries(fm).filter(([k, v]) => v && !k.startsWith('hooks'));
     if (fmEntries.length) {
       html += '<div class="md-fm">';
@@ -272,13 +303,7 @@
     let listType = null;
     let tableRows = [];
 
-    function flushList() {
-      if (listType) {
-        html += `</${listType}>`;
-        listType = null;
-      }
-    }
-
+    function flushList() { if (listType) { html += `</${listType}>`; listType = null; } }
     function flushTable() {
       if (!tableRows.length) return;
       html += '<table><thead><tr>';
@@ -296,84 +321,238 @@
 
     for (const line of lines) {
       if (line.startsWith('```')) {
-        flushList();
-        flushTable();
-        if (!inCode) {
-          inCode = true;
-          codeLang = line.slice(3).trim() || 'text';
-          codeBuf = [];
-        } else {
+        flushList(); flushTable();
+        if (!inCode) { inCode = true; codeLang = line.slice(3).trim() || 'text'; codeBuf = []; }
+        else {
           const codeText = codeBuf.join('\n');
           html += `<div class="md-code-wrap"><div class="md-code-bar"><span>${escapeHtml(codeLang)}</span><button type="button" class="copy-mini" data-copy-code="${escapeHtml(codeText)}">Copy</button></div><pre><code>${escapeHtml(codeText)}</code></pre></div>`;
           inCode = false;
         }
         continue;
       }
-      if (inCode) {
-        codeBuf.push(line);
-        continue;
-      }
-
+      if (inCode) { codeBuf.push(line); continue; }
       if (/^\|.*\|$/.test(line.trim())) {
         flushList();
-        const cells = line.trim().slice(1, -1).split('|').map((c) => c.trim());
-        tableRows.push(cells);
+        tableRows.push(line.trim().slice(1, -1).split('|').map((c) => c.trim()));
         continue;
-      } else {
-        flushTable();
-      }
-
-      if (/^---+$/.test(line.trim())) {
-        flushList();
-        html += '<hr />';
-        continue;
-      }
-
+      } else { flushTable(); }
+      if (/^---+$/.test(line.trim())) { flushList(); html += '<hr />'; continue; }
       const hMatch = line.match(/^(#{1,6})\s+(.+)$/);
       if (hMatch) {
         flushList();
-        const lvl = hMatch[1].length;
         const rawText = hMatch[2].trim();
-        const id = `md-${slugify(rawText)}`;
-        html += `<h${lvl} id="${id}">${inlineMd(rawText)}</h${lvl}>`;
+        html += `<h${hMatch[1].length} id="md-${slugify(rawText)}">${inlineMd(rawText)}</h${hMatch[1].length}>`;
         continue;
       }
-
-      if (line.startsWith('> ')) {
-        flushList();
-        html += `<blockquote>${inlineMd(line.slice(2))}</blockquote>`;
-        continue;
-      }
-
+      if (line.startsWith('> ')) { flushList(); html += `<blockquote>${inlineMd(line.slice(2))}</blockquote>`; continue; }
       const ulMatch = line.match(/^[-*]\s+(.+)$/);
-      if (ulMatch) {
-        if (listType !== 'ul') { flushList(); html += '<ul>'; listType = 'ul'; }
-        html += `<li>${inlineMd(ulMatch[1])}</li>`;
-        continue;
-      }
-
+      if (ulMatch) { if (listType !== 'ul') { flushList(); html += '<ul>'; listType = 'ul'; } html += `<li>${inlineMd(ulMatch[1])}</li>`; continue; }
       const olMatch = line.match(/^\d+\.\s+(.+)$/);
-      if (olMatch) {
-        if (listType !== 'ol') { flushList(); html += '<ol>'; listType = 'ol'; }
-        html += `<li>${inlineMd(olMatch[1])}</li>`;
-        continue;
-      }
-
-      if (!line.trim()) {
-        flushList();
-        continue;
-      }
-
+      if (olMatch) { if (listType !== 'ol') { flushList(); html += '<ol>'; listType = 'ol'; } html += `<li>${inlineMd(olMatch[1])}</li>`; continue; }
+      if (!line.trim()) { flushList(); continue; }
       flushList();
       html += `<p>${inlineMd(line)}</p>`;
     }
-
-    flushList();
-    flushTable();
+    flushList(); flushTable();
     return html;
   }
 
-  // 4) Sidebar, Dock, and Inspector Rendering
+  // 4) Live Agent Run Simulator
+  function clearSimulation() {
+    simTimers.forEach((id) => clearTimeout(id));
+    simTimers = [];
+  }
+
+  function resetSimulation(skill) {
+    clearSimulation();
+    const statusEl = document.getElementById('simStatus');
+    const consoleEl = document.getElementById('simConsole');
+    statusEl.className = 'sim-badge';
+    statusEl.textContent = 'Idle · Click ▶ Simulate Run';
+    consoleEl.innerHTML = `<div class="sim-line sim-line--muted">Ready to simulate <strong>${escapeHtml(skill.name)}</strong>...</div>`;
+  }
+
+  function runSimulation() {
+    const skill = SKILLS.find((s) => s.id === selectedId);
+    if (!skill) return;
+    clearSimulation();
+
+    const statusEl = document.getElementById('simStatus');
+    const consoleEl = document.getElementById('simConsole');
+    statusEl.className = 'sim-badge is-running';
+    statusEl.textContent = 'Running...';
+    consoleEl.innerHTML = '';
+    reactMascot('working', 'Simulating', `Running ${skill.name}...`, false);
+
+    const events = [
+      { t: '0.04s', cls: 'sim-line--muted', msg: `> prompt: "Use the ${skill.name} skill on this workspace"` },
+      { t: '0.18s', cls: 'sim-line--tool', msg: `read_file(${skill.skillPath}) · ${skill.lines} lines loaded` },
+    ];
+    currentSteps.slice(0, 3).forEach((st, idx) => {
+      events.push({
+        t: `${(0.45 + idx * 0.42).toFixed(2)}s`,
+        cls: 'sim-line--tool',
+        msg: `[step ${idx + 1}] ${st.name}`,
+      });
+    });
+    events.push({
+      t: `${(0.65 + Math.min(3, currentSteps.length) * 0.42).toFixed(2)}s`,
+      cls: 'sim-line--ok',
+      msg: `✓ ${skill.name} complete · output verified`,
+    });
+
+    events.forEach((ev, idx) => {
+      simTimers.push(
+        setTimeout(() => {
+          const line = document.createElement('div');
+          line.className = `sim-line ${ev.cls}`;
+          line.innerHTML = `<span class="sim-time">${ev.t}</span><span>${escapeHtml(ev.msg)}</span>`;
+          consoleEl.appendChild(line);
+          consoleEl.scrollTop = consoleEl.scrollHeight;
+          if (idx === events.length - 1) {
+            statusEl.className = 'sim-badge is-done';
+            statusEl.textContent = 'Passed ✓';
+            reactMascot('celebrate', 'Complete', `${skill.name} verified!`, true);
+          }
+        }, idx * 420)
+      );
+    });
+  }
+
+  document.getElementById('simulateBtn').addEventListener('click', runSimulation);
+
+  // 5) Interactive Skill Graph
+  function renderSkillGraph() {
+    const svg = document.getElementById('skillGraphSvg');
+    if (!svg) return;
+    const W = 860;
+    const H = 440;
+    const anchors = {
+      'NubAgent': { cx: 220, cy: 130, rx: 110, ry: 68 },
+      'Design & Web': { cx: 635, cy: 135, rx: 145, ry: 82 },
+      'Video & Motion': { cx: 225, cy: 325, rx: 135, ry: 72 },
+      'Agents & Code': { cx: 635, cy: 325, rx: 130, ry: 72 },
+    };
+
+    const grouped = {};
+    SKILLS.forEach((s) => {
+      grouped[s.category] = grouped[s.category] || [];
+      grouped[s.category].push(s);
+    });
+
+    const pos = new Map();
+    Object.entries(grouped).forEach(([cat, list]) => {
+      const a = anchors[cat] || anchors['NubAgent'];
+      list.forEach((s, i) => {
+        const ang = -Math.PI / 2 + (i / list.length) * Math.PI * 2;
+        pos.set(s.id, {
+          x: a.cx + Math.cos(ang) * a.rx,
+          y: a.cy + Math.sin(ang) * a.ry,
+          skill: s,
+        });
+      });
+    });
+
+    let out = '';
+    SKILL_EDGES.forEach(([a, b]) => {
+      const pa = pos.get(a);
+      const pb = pos.get(b);
+      if (!pa || !pb) return;
+      const hot = a === selectedId || b === selectedId;
+      out += `<line class="graph-edge${hot ? ' is-hot' : ''}" data-a="${escapeHtml(a)}" data-b="${escapeHtml(b)}" x1="${pa.x.toFixed(1)}" y1="${pa.y.toFixed(1)}" x2="${pb.x.toFixed(1)}" y2="${pb.y.toFixed(1)}" />`;
+    });
+
+    pos.forEach(({ x, y, skill }) => {
+      const color = CAT_COLORS[skill.category] || '#2f7ed8';
+      const sel = skill.id === selectedId;
+      out += `
+        <g class="graph-node${sel ? ' is-selected' : ''}" data-node="${escapeHtml(skill.id)}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+          <circle r="${sel ? 14 : 11}" fill="${color}" stroke="#ffffff" stroke-width="2.5" />
+          <text y="24" text-anchor="middle">${escapeHtml(skill.id)}</text>
+        </g>`;
+    });
+
+    svg.innerHTML = out;
+    svg.querySelectorAll('.graph-node').forEach((g) => {
+      const id = g.getAttribute('data-node');
+      g.addEventListener('mouseenter', () => {
+        svg.querySelectorAll('.graph-edge').forEach((e) => {
+          const hot = e.getAttribute('data-a') === id || e.getAttribute('data-b') === id;
+          e.classList.toggle('is-hot', hot);
+        });
+      });
+      g.addEventListener('click', () => {
+        const s = SKILLS.find((x) => x.id === id);
+        if (s) {
+          selectSkill(s, true);
+          renderSkillGraph();
+        }
+      });
+    });
+  }
+
+  // 6) Multi-Skill Stack Builder
+  function updateStackUI() {
+    document.getElementById('stackCount').textContent = String(stackIds.size);
+    const btn = document.getElementById('toggleStackBtn');
+    const inStack = stackIds.has(selectedId);
+    btn.textContent = inStack ? '✓ In Stack' : '+ Add to Stack';
+  }
+
+  function renderStackModal() {
+    const chipsEl = document.getElementById('stackChips');
+    const preEl = document.getElementById('stackCmdPre');
+    const list = [...stackIds].map((id) => SKILLS.find((s) => s.id === id)).filter(Boolean);
+
+    if (!list.length) {
+      chipsEl.innerHTML = '<span class="ov-hint">No skills in your stack yet. Click "+ Add to Stack" on any skill.</span>';
+      preEl.textContent = '# Add skills to generate a bulk install command';
+      return;
+    }
+
+    chipsEl.innerHTML = list
+      .map((s) => `<span class="stack-chip">${escapeHtml(s.name)} <button type="button" data-rm="${escapeHtml(s.id)}" aria-label="Remove ${escapeHtml(s.name)}">×</button></span>`)
+      .join('');
+    chipsEl.querySelectorAll('[data-rm]').forEach((b) => {
+      b.addEventListener('click', () => {
+        stackIds.delete(b.getAttribute('data-rm'));
+        updateStackUI();
+        renderStackModal();
+      });
+    });
+
+    const lines = list.map((s) => {
+      const url = new URL(s.skillPath, window.location.href).href;
+      return `mkdir -p ~/.agents/skills/${s.id} && curl -fsSL ${url} -o ~/.agents/skills/${s.id}/SKILL.md`;
+    });
+    preEl.textContent = lines.join(' && \\\n');
+  }
+
+  const stackModal = document.getElementById('stackModal');
+  document.getElementById('stackBtn').addEventListener('click', () => {
+    renderStackModal();
+    stackModal.hidden = false;
+  });
+  document.getElementById('closeStackBtn').addEventListener('click', () => { stackModal.hidden = true; });
+  document.getElementById('stackBackdrop').addEventListener('click', () => { stackModal.hidden = true; });
+  document.getElementById('copyStackCmdBtn').addEventListener('click', async () => {
+    const text = document.getElementById('stackCmdPre').textContent;
+    await navigator.clipboard.writeText(text);
+    showToast(`Copied installer for ${stackIds.size} skills`);
+  });
+  document.getElementById('toggleStackBtn').addEventListener('click', () => {
+    if (!selectedId) return;
+    if (stackIds.has(selectedId)) {
+      stackIds.delete(selectedId);
+      showToast(`Removed ${selectedId} from Stack`);
+    } else {
+      stackIds.add(selectedId);
+      showToast(`Added ${selectedId} to Stack (${stackIds.size})`);
+    }
+    updateStackUI();
+  });
+
+  // 7) Sidebar, Dock, and Inspector
   const packPillsEl = document.getElementById('packPills');
   const treeEl = document.getElementById('skillTree');
   const searchEl = document.getElementById('sidebarSearch');
@@ -401,7 +580,6 @@
       btn.addEventListener('click', () => setCategory(cat));
       packPillsEl.appendChild(btn);
     });
-
     document.querySelectorAll('[data-dock-cat]').forEach((d) => {
       d.classList.toggle('is-active', d.getAttribute('data-dock-cat') === activeCategory);
     });
@@ -461,6 +639,7 @@
 
   function switchTab(tabName) {
     activeTab = tabName;
+    syncHash();
     document.querySelectorAll('.insp-tab').forEach((t) => {
       const on = t.getAttribute('data-tab') === activeTab;
       t.classList.toggle('is-active', on);
@@ -471,9 +650,11 @@
       p.hidden = !on;
       p.classList.toggle('is-active', on);
     });
+    if (activeTab === 'graph') renderSkillGraph();
   }
 
   function renderPipelineSteps(steps) {
+    currentSteps = steps;
     const flowEl = document.getElementById('pipelineFlow');
     flowEl.innerHTML = steps
       .map(
@@ -502,6 +683,10 @@
     const skill = SKILLS.find((s) => s.id === selectedId) || SKILLS[0];
     if (!skill) return;
 
+    syncHash();
+    updateStackUI();
+    resetSimulation(skill);
+
     document.getElementById('winPathSlug').textContent = skill.id;
     const inspArtEl = document.getElementById('inspArt');
     inspArtEl.setAttribute('data-cat', skill.category);
@@ -522,7 +707,6 @@
     `;
 
     document.getElementById('promptBox').textContent = `Use the ${skill.name} skill on this workspace`;
-
     document.getElementById('installCmdPre').textContent = getInstallCmd(skill);
     document.getElementById('inspTags').innerHTML = skill.tags
       .map((t) => `<span class="insp-tag">${escapeHtml(t)}</span>`)
@@ -539,6 +723,7 @@
         renderPipelineSteps(extractPipelineFromMd(text, skill));
         mdEl.innerHTML = renderMarkdown(text);
         rawEl.textContent = text;
+        if (activeTab === 'graph') renderSkillGraph();
 
         mdEl.querySelectorAll('[data-copy-code]').forEach((btn) => {
           btn.addEventListener('click', async () => {
@@ -563,12 +748,10 @@
     reactMascot(skill.mood || 'happy', skill.tier, `Inspecting ${skill.name}`, spin);
   }
 
-  // Tabs
   document.querySelectorAll('.insp-tab').forEach((tab) => {
     tab.addEventListener('click', () => switchTab(tab.getAttribute('data-tab')));
   });
 
-  // Target install pills
   document.querySelectorAll('.target-pill').forEach((pill) => {
     pill.addEventListener('click', () => {
       installTarget = pill.getAttribute('data-target');
@@ -580,7 +763,6 @@
     });
   });
 
-  // Copy actions
   function flashCopy(btn, label, toastMsg) {
     const prev = btn.textContent;
     btn.textContent = label;
@@ -593,7 +775,6 @@
     if (!skill) return;
     await navigator.clipboard.writeText(document.getElementById('promptBox').textContent);
     flashCopy(e.currentTarget, 'Copied ✓', `Copied trigger for ${skill.name}`);
-    reactMascot('happy', 'Copied', `Trigger ready for ${skill.name}`, false);
   });
 
   document.getElementById('copyUrlBtn').addEventListener('click', async (e) => {
@@ -618,7 +799,6 @@
     flashCopy(e.currentTarget, 'Copied ✓', `${skill.name}/SKILL.md copied`);
   });
 
-  // Dock category clicks & auto-hide on scroll
   document.querySelectorAll('[data-dock-cat]').forEach((d) => {
     d.addEventListener('click', () => setCategory(d.getAttribute('data-dock-cat')));
   });
@@ -632,7 +812,6 @@
     lastY = y;
   }, { passive: true });
 
-  // Random skill
   function pickRandom() {
     const pool = getFiltered();
     if (!pool.length) return;
@@ -646,7 +825,7 @@
     renderTree();
   });
 
-  // 5) Keyboard-Complete Cmd+K Palette
+  // 8) Keyboard-Complete Cmd+K Palette
   const cmdModal = document.getElementById('cmdModal');
   const cmdInput = document.getElementById('cmdInput');
   const cmdResults = document.getElementById('cmdResults');
@@ -669,9 +848,7 @@
     renderCmdResults('');
     cmdInput.focus();
   }
-  function closeCmd() {
-    cmdModal.hidden = true;
-  }
+  function closeCmd() { cmdModal.hidden = true; }
 
   function updateCmdSelection() {
     cmdResults.querySelectorAll('.cmd-row').forEach((row, idx) => {
@@ -692,9 +869,10 @@
     );
 
     const actions = [
+      { id: 'act-sim', label: 'Simulate Active Skill Run', meta: 'Action', run: () => runSimulation() },
+      { id: 'act-graph', label: 'Open Skill Constellation Graph', meta: 'View', run: () => switchTab('graph') },
+      { id: 'act-stack', label: `Open Stack Builder (${stackIds.size})`, meta: 'Bundle', run: () => document.getElementById('stackBtn').click() },
       { id: 'act-random', label: 'Surprise Me (Random Skill)', meta: 'Action · R', run: () => pickRandom() },
-      { id: 'act-copy-trigger', label: 'Copy Active Skill Trigger', meta: 'Action', run: () => document.getElementById('copyPromptBtn').click() },
-      { id: 'act-copy-url', label: 'Copy Active Skill Raw URL', meta: 'Action', run: () => document.getElementById('copyUrlBtn').click() },
     ].filter((a) => !query || a.label.toLowerCase().includes(query));
 
     cmdItems = [];
@@ -758,10 +936,7 @@
   document.getElementById('cmdTrigger').addEventListener('click', openCmd);
   document.getElementById('dockCmdBtn').addEventListener('click', openCmd);
   document.getElementById('cmdBackdrop').addEventListener('click', closeCmd);
-  cmdInput.addEventListener('input', (e) => {
-    cmdIdx = 0;
-    renderCmdResults(e.target.value);
-  });
+  cmdInput.addEventListener('input', (e) => { cmdIdx = 0; renderCmdResults(e.target.value); });
 
   window.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -770,19 +945,15 @@
       else closeCmd();
       return;
     }
+    if (!stackModal.hidden && e.key === 'Escape') {
+      stackModal.hidden = true;
+      return;
+    }
     if (!cmdModal.hidden) {
-      if (e.key === 'Escape') {
-        closeCmd();
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (cmdItems.length) { cmdIdx = (cmdIdx + 1) % cmdItems.length; updateCmdSelection(); }
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (cmdItems.length) { cmdIdx = (cmdIdx - 1 + cmdItems.length) % cmdItems.length; updateCmdSelection(); }
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        if (cmdItems[cmdIdx]) cmdItems[cmdIdx]();
-      }
+      if (e.key === 'Escape') closeCmd();
+      else if (e.key === 'ArrowDown') { e.preventDefault(); if (cmdItems.length) { cmdIdx = (cmdIdx + 1) % cmdItems.length; updateCmdSelection(); } }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (cmdItems.length) { cmdIdx = (cmdIdx - 1 + cmdItems.length) % cmdItems.length; updateCmdSelection(); } }
+      else if (e.key === 'Enter') { e.preventDefault(); if (cmdItems[cmdIdx]) cmdItems[cmdIdx](); }
       return;
     }
 
@@ -801,5 +972,6 @@
 
   renderPackPills();
   renderTree();
+  switchTab(activeTab);
   renderInspector();
 })();
