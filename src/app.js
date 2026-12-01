@@ -68,6 +68,8 @@
     ? initHash.skill
     : (SKILLS[0] ? SKILLS[0].id : null);
   let searchQuery = '';
+  let treePage = 0;
+  const TREE_PAGE_SIZE = 7;
   let activeTab = ['overview', 'graph', 'markdown', 'raw'].includes(initHash.tab) ? initHash.tab : 'overview';
   let installTarget = 'agents';
   const mdCache = new Map();
@@ -106,57 +108,7 @@
     toastTimer = setTimeout(() => { toastEl.hidden = true; }, 1800);
   }
 
-  // 1) Interactive Sky Canvas
-  const canvas = document.getElementById('skyCanvas');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-  let mouse = { x: -999, y: -999 };
-
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    particles = Array.from({ length: 36 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: 1.5 + Math.random() * 2.5,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: (Math.random() - 0.5) * 0.25,
-      pink: Math.random() > 0.72,
-    }));
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-
-  function drawSky() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0) p.x = canvas.width;
-      if (p.x > canvas.width) p.x = 0;
-      if (p.y < 0) p.y = canvas.height;
-      if (p.y > canvas.height) p.y = 0;
-
-      const dx = mouse.x - p.x;
-      const dy = mouse.y - p.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist < 140) {
-        p.x -= dx * 0.004;
-        p.y -= dy * 0.004;
-      }
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.pink ? 'rgba(255, 192, 216, 0.65)' : 'rgba(107, 177, 255, 0.55)';
-      ctx.fill();
-    }
-    requestAnimationFrame(drawSky);
-  }
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    requestAnimationFrame(drawSky);
-  }
-
-  // 2) Live MascotEngine
+  // 1) Live MascotEngine
   function padSvg(engine, px) {
     const svg = engine.getSvgElement();
     if (!svg) return;
@@ -196,8 +148,6 @@
   }
 
   window.addEventListener('mousemove', (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
     const r = coreHost.getBoundingClientRect();
     coreEngine.setLookTarget(
       Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 240)),
@@ -527,7 +477,8 @@
   }
 
   const stackModal = document.getElementById('stackModal');
-  document.getElementById('stackBtn').addEventListener('click', () => {
+  document.getElementById('stackBtn').addEventListener('click', (e) => {
+    e.preventDefault();
     renderStackModal();
     stackModal.hidden = false;
   });
@@ -585,6 +536,7 @@
 
   function setCategory(cat) {
     activeCategory = cat;
+    treePage = 0;
     const pool = getFiltered();
     if (pool.length && !pool.some((s) => s.id === selectedId)) {
       selectedId = pool[0].id;
@@ -596,10 +548,21 @@
 
   function renderTree() {
     const list = getFiltered();
+    const totalPages = Math.max(1, Math.ceil(list.length / TREE_PAGE_SIZE));
+    if (treePage >= totalPages) treePage = totalPages - 1;
+    const visible = list.slice(treePage * TREE_PAGE_SIZE, (treePage + 1) * TREE_PAGE_SIZE);
+
     treeEl.innerHTML = '';
     document.getElementById('winStatusText').textContent = `${list.length} of ${SKILLS.length} skills`;
+    const pagerEl = document.getElementById('treePager');
+    if (pagerEl) {
+      pagerEl.hidden = totalPages <= 1;
+      document.getElementById('treePageInfo').textContent = `${treePage + 1} / ${totalPages}`;
+      document.getElementById('treePrevBtn').disabled = treePage === 0;
+      document.getElementById('treeNextBtn').disabled = treePage >= totalPages - 1;
+    }
 
-    list.forEach((skill) => {
+    visible.forEach((skill) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.role = 'option';
@@ -813,29 +776,23 @@
     flashCopy(e.currentTarget, 'Copied', `${skill.name}/SKILL.md copied`);
   });
 
-  document.querySelectorAll('[data-dock-cat]').forEach((d) => {
-    d.addEventListener('click', () => setCategory(d.getAttribute('data-dock-cat')));
-  });
-
-  const dockEl = document.querySelector('.os-dock');
-  let lastY = window.scrollY;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (y > lastY && y > 120) dockEl.classList.add('is-hidden-scroll');
-    else dockEl.classList.remove('is-hidden-scroll');
-    lastY = y;
-  }, { passive: true });
-
   function pickRandom() {
     const pool = getFiltered();
     if (!pool.length) return;
     const pick = pool[Math.floor(Math.random() * pool.length)];
     selectSkill(pick, true);
   }
-  document.getElementById('randomSkillBtn').addEventListener('click', pickRandom);
+  const randBtn = document.getElementById('randomSkillBtn');
+  if (randBtn) randBtn.addEventListener('click', pickRandom);
+
+  const prevBtn = document.getElementById('treePrevBtn');
+  const nextBtn = document.getElementById('treeNextBtn');
+  if (prevBtn) prevBtn.addEventListener('click', () => { if (treePage > 0) { treePage--; renderTree(); } });
+  if (nextBtn) nextBtn.addEventListener('click', () => { treePage++; renderTree(); });
 
   searchEl.addEventListener('input', (e) => {
     searchQuery = e.target.value;
+    treePage = 0;
     renderTree();
   });
 
@@ -947,8 +904,12 @@
     }
   }
 
+  document.getElementById('navCmdLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    openCmd();
+  });
+  document.getElementById('footGraphLink').addEventListener('click', () => switchTab('graph'));
   document.getElementById('cmdTrigger').addEventListener('click', openCmd);
-  document.getElementById('dockCmdBtn').addEventListener('click', openCmd);
   document.getElementById('cmdBackdrop').addEventListener('click', closeCmd);
   cmdInput.addEventListener('input', (e) => { cmdIdx = 0; renderCmdResults(e.target.value); });
 

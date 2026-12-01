@@ -1,216 +1,230 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NubAgent Skill OS · skills.nub.lol</title>
-  <meta name="description" content="Interactive NubAgent Desktop archive of 21 SKILL.md playbooks — simulate agent runs, explore the skill graph, bundle stacks, and install in one click." />
-  <meta property="og:title" content="NubAgent Skill OS · skills.nub.lol" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="site-kind" content="software" />
+  <meta name="page-type" content="software" />
+  <title>NubAgent Skill OS: 21 SKILL.md playbooks for AI agents</title>
+  <meta name="description" content="Interactive NubAgent Desktop archive of 21 SKILL.md playbooks — preview traces, inspect rendered Markdown, explore skill chains, and install in one click." />
+  <meta property="og:title" content="NubAgent Skill OS: 21 SKILL.md playbooks for AI agents" />
   <meta property="og:description" content="21 portable SKILL.md playbooks inside an interactive NubAgent Desktop workbench." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://skills.nub.lol" />
+  <meta property="og:url" content="https://skills.nub.lol/" />
   <meta name="theme-color" content="#eef4ff" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/system.css" />
+  <link rel="stylesheet" href="assets/motion/motion.css" />
+  <style>
+  :root {
+    --p-bg: #eef4ff; --p-surface: #ffffff; --p-ink: #1a3d6b; --p-muted: #486891;
+    --p-accent: #1f68c1; --p-accent-ink: #ffffff; --p-action: #1f68c1; --p-action-ink: #ffffff;
+    --p-inv-bg: #102440; --p-inv-surface: #183155; --p-inv-ink: #eef4ff; --p-inv-muted: #9ecdff;
+    --p-inv-accent: #eef4ff; --p-inv-accent-ink: #102440; --p-inv-action: #1f68c1; --p-inv-action-ink: #ffffff;
+    --font-display: "Manrope", system-ui, sans-serif;
+    --font-text: "Manrope", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --display-weight: 700;
+    --display-tracking: -0.035em;
+    --display-tracking-xl: -0.045em;
+  }
+  </style>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <canvas id="skyCanvas" class="sky-canvas" aria-hidden="true"></canvas>
-
   <!-- NubAgent Desktop Top Bar -->
-  <header class="os-topbar">
-    <div class="os-brand" id="brandLockup" title="Click Nub Agent">
-      <div class="os-brand-mascot" id="brandMascotHost" aria-hidden="true"></div>
-      <div class="os-brand-text">
-        <span class="os-brand-title">NubAgent <strong>Skill OS</strong></span>
-        <span class="os-brand-sub">skills.nub.lol · 21 playbooks</span>
-      </div>
-    </div>
-
-    <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open command palette">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <span>Jump to any skill, tag, or command...</span>
-      <kbd class="kbd-cmd"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg>K</kbd>
-    </button>
-
-    <div class="os-top-actions">
-      <button type="button" class="os-pill-btn stack-trigger" id="stackBtn" title="Open multi-skill Stack Builder">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.5-9 4.5-9-4.5Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 17.5 9 4.5 9-4.5"/></svg>
-        <span>Stack</span>
-        <span class="stack-count" id="stackCount">0</span>
-      </button>
-      <button type="button" class="os-pill-btn" id="randomSkillBtn" title="Load a random skill (R)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-        <span>Surprise Me</span>
-      </button>
-      <a class="os-pill-btn os-pill-btn--primary" href="https://github.com/DevvGwardo/skills-nub-lol" target="_blank" rel="noopener noreferrer">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        <span>GitHub</span>
+  <header class="nav nav--centre">
+    <div class="wrap nav__bar">
+      <a class="skip-link" href="#top">Skip to content</a>
+      <a class="nav__logo os-brand" id="brandLockup" href="#top" title="Click Nub Agent">
+        <span class="os-brand-mascot" id="brandMascotHost" aria-hidden="true"></span>
+        <span>NubAgent</span>
       </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <div class="nav__item"><a class="nav__link" href="#workbench">Workbench</a></div>
+        <div class="nav__item"><a class="nav__link" href="#workbench" id="navCmdLink">Search</a></div>
+        <div class="nav__item"><a class="nav__link" href="#workbench" id="stackBtn">Stack (<span id="stackCount">0</span>)</a></div>
+        <div class="nav__item"><a class="nav__link" href="https://github.com/DevvGwardo/skills-nub-lol" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </nav>
+
+      <div class="nav__actions">
+        <a class="btn btn--primary" href="#workbench">Browse skills</a>
+      </div>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </div>
   </header>
 
-  <!-- Main NubAgent Desktop Workbench -->
-  <main class="os-workspace">
-    <section class="os-window" aria-label="NubAgent Skill Studio">
-      <div class="win-titlebar">
-        <div class="win-dots" aria-hidden="true">
-          <span class="dot dot--red"></span>
-          <span class="dot dot--amber"></span>
-          <span class="dot dot--green"></span>
+  <main id="top">
+    <!-- Hero + Workbench -->
+    <section class="section os-hero-sec" id="workbench" aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="os-hero-head">
+          <div class="os-hero-copy">
+            <h1 id="hero-h">NubAgent skill archive</h1>
+            <p class="os-hero-lead">21 portable SKILL.md playbooks across four packs. Inspect real execution steps, graph dependencies, and install commands.</p>
+          </div>
+          <div class="os-hero-tools">
+            <button type="button" class="btn btn--secondary cmd-trigger" id="cmdTrigger">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Search skills (Ctrl+K)</span>
+            </button>
+          </div>
         </div>
-        <div class="win-path" id="winPath">
-          <span class="win-path-root">~/.agents/skills</span>
-          <span class="win-path-sep">/</span>
-          <span class="win-path-slug" id="winPathSlug">argon-pc-subagent</span>
-          <span class="win-path-sep">/</span>
-          <span class="win-path-file">SKILL.md</span>
-        </div>
-        <div class="win-status">
-          <span class="status-dot"></span>
-          <span id="winStatusText">21 of 21 skills</span>
-        </div>
-      </div>
 
-      <div class="win-body">
-        <!-- Left Sidebar -->
-        <aside class="sidebar" aria-label="Skill explorer">
-          <div class="sidebar-mascot-card" id="coreMascotCard" role="button" tabindex="0" title="Click Nub Agent">
-            <div class="sidebar-mascot-host" id="coreMascotHost"></div>
-            <div class="sidebar-mascot-speech">
-              <span class="speech-tag" id="mascotMoodTag">NubAgent Ready</span>
-              <p id="mascotSpeech">Pick a skill or press Ctrl+K</p>
+        <!-- NubAgent Desktop Window -->
+        <div class="os-window" role="region" aria-label="NubAgent Skill Studio">
+          <div class="win-titlebar">
+            <div class="win-dots" aria-hidden="true">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--amber"></span>
+              <span class="dot dot--green"></span>
+            </div>
+            <div class="win-path" id="winPath">
+              <span>~/.agents/skills/</span><strong id="winPathSlug">argon-pc-subagent</strong><span>/SKILL.md</span>
+            </div>
+            <div class="win-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="winStatusText">21 of 21 skills</span>
             </div>
           </div>
 
-          <div class="sidebar-search-wrap">
-            <input type="search" id="sidebarSearch" class="sidebar-search" placeholder="Filter 21 skills..." autocomplete="off" />
-          </div>
-
-          <div class="pack-pills" id="packPills" role="tablist" aria-label="Skill packs"></div>
-
-          <div class="skill-tree" id="skillTree" role="listbox" aria-label="Skills list"></div>
-        </aside>
-
-        <!-- Right Stage -->
-        <div class="inspector" id="inspector">
-          <div class="insp-head">
-            <div class="insp-art" id="inspArt" aria-hidden="true"></div>
-            <div class="insp-title-row">
-              <div class="insp-badges" id="inspBadges"></div>
-              <h1 class="insp-title" id="inspTitle">argon-pc-subagent</h1>
-              <p class="insp-desc" id="inspDesc"></p>
-            </div>
-            <div class="insp-cta">
-              <button type="button" class="os-pill-btn os-pill-btn--primary" id="simulateBtn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-                <span>Preview Trace</span>
-              </button>
-              <button type="button" class="os-pill-btn" id="toggleStackBtn">Add to Stack</button>
-              <button type="button" class="os-pill-btn" id="copyPromptBtn">Copy Trigger</button>
-            </div>
-          </div>
-
-          <div class="insp-tabs" role="tablist" aria-label="Inspector views">
-            <button type="button" class="insp-tab is-active" data-tab="overview" role="tab" aria-selected="true">Overview &amp; Simulator</button>
-            <button type="button" class="insp-tab" data-tab="graph" role="tab" aria-selected="false">Skill Graph</button>
-            <button type="button" class="insp-tab" data-tab="markdown" role="tab" aria-selected="false">Rendered SKILL.md</button>
-            <button type="button" class="insp-tab" data-tab="raw" role="tab" aria-selected="false">Raw Source</button>
-            <span class="insp-tab-spacer"></span>
-            <button type="button" class="insp-raw-link" id="copyUrlBtn" title="Copy raw SKILL.md URL">Copy URL</button>
-            <a class="insp-raw-link" id="openRawLink" href="./skills/argon-pc-subagent/SKILL.md" target="_blank" rel="noopener noreferrer">
-              <span>Open .md</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-            </a>
-          </div>
-
-          <div class="insp-panels">
-            <!-- Panel 1: Overview, Live Simulator & Install -->
-            <div class="insp-panel is-active" id="panel-overview" role="tabpanel">
-              <div class="overview-grid">
-                <div class="ov-card">
-                  <div class="ov-card-head">
-                    <span class="ov-kicker">Prompt Trigger</span>
-                    <span class="ov-hint">Say this to your agent</span>
-                  </div>
-                  <div class="prompt-box" id="promptBox"></div>
-
-                  <div class="ov-card-head" style="margin-top: 16px;">
-                    <span class="ov-kicker">Execution Pipeline</span>
-                    <span class="ov-hint">Click any step to jump to docs</span>
-                  </div>
-                  <div class="pipeline-flow" id="pipelineFlow"></div>
+          <div class="win-body">
+            <!-- Left Sidebar -->
+            <aside class="sidebar" aria-label="Skill explorer">
+              <div class="sidebar-mascot-card" id="coreMascotCard" role="button" tabindex="0" title="Click Nub Agent">
+                <div class="sidebar-mascot-host" id="coreMascotHost"></div>
+                <div class="sidebar-mascot-speech">
+                  <span class="speech-tag" id="mascotMoodTag">NubAgent Ready</span>
+                  <p id="mascotSpeech">Pick a skill or press Ctrl+K</p>
                 </div>
+              </div>
 
-                <div class="ov-card">
-                  <!-- Live Agent Trace -->
-                  <div class="ov-card-head">
-                    <span class="ov-kicker">Skill Execution Trace</span>
-                    <span class="sim-badge" id="simStatus">Ready</span>
-                  </div>
-                  <div class="sim-console" id="simConsole">
-                    <div class="sim-line sim-line--muted">Click Preview Trace to inspect real SKILL.md load &amp; steps...</div>
-                  </div>
+              <div class="sidebar-search-wrap">
+                <label for="sidebarSearch" class="field-lbl">Filter skills</label>
+                <input type="search" id="sidebarSearch" class="sidebar-search" placeholder="Search by name or tag..." autocomplete="off" />
+              </div>
 
-                  <div class="ov-card-head" style="margin-top: 16px;">
-                    <span class="ov-kicker">Install Into Agent</span>
-                    <div class="target-pills" id="targetPills">
-                      <button type="button" class="target-pill is-active" data-target="agents">~/.agents</button>
-                      <button type="button" class="target-pill" data-target="claude">~/.claude</button>
-                      <button type="button" class="target-pill" data-target="nub">NubAgent</button>
+              <div class="pack-pills" id="packPills" role="tablist" aria-label="Skill packs"></div>
+
+              <div class="skill-tree" id="skillTree" role="listbox" aria-label="Skills list"></div>
+              <div class="tree-pager" id="treePager">
+                <button type="button" class="pack-pill" id="treePrevBtn">Prev</button>
+                <span class="ov-hint" id="treePageInfo">1 / 3</span>
+                <button type="button" class="pack-pill" id="treeNextBtn">Next</button>
+              </div>
+            </aside>
+
+            <!-- Right Stage -->
+            <div class="inspector" id="inspector">
+              <div class="insp-head">
+                <div class="insp-art" id="inspArt" aria-hidden="true"></div>
+                <div class="insp-title-row">
+                  <div class="insp-badges" id="inspBadges"></div>
+                  <h2 class="insp-title" id="inspTitle">argon-pc-subagent</h2>
+                  <p class="insp-desc" id="inspDesc"></p>
+                </div>
+                <div class="insp-cta">
+                  <button type="button" class="btn btn--primary" id="simulateBtn">Preview Trace</button>
+                  <button type="button" class="btn btn--secondary" id="toggleStackBtn">Add to Stack</button>
+                </div>
+              </div>
+
+              <div class="insp-tabs" role="tablist" aria-label="Inspector views">
+                <button type="button" class="insp-tab is-active" data-tab="overview" role="tab" aria-selected="true">Overview &amp; Trace</button>
+                <button type="button" class="insp-tab" data-tab="graph" role="tab" aria-selected="false">Skill Graph</button>
+                <button type="button" class="insp-tab" data-tab="markdown" role="tab" aria-selected="false">Rendered SKILL.md</button>
+                <button type="button" class="insp-tab" data-tab="raw" role="tab" aria-selected="false">Raw Source</button>
+                <span class="insp-tab-spacer"></span>
+                <button type="button" class="insp-raw-link" id="copyUrlBtn">Copy URL</button>
+                <a class="insp-raw-link" id="openRawLink" href="./skills/argon-pc-subagent/SKILL.md" target="_blank" rel="noopener noreferrer">Open .md</a>
+              </div>
+
+              <div class="insp-panels">
+                <div class="insp-panel is-active" id="panel-overview" role="tabpanel">
+                  <div class="overview-grid">
+                    <div class="ov-card">
+                      <div class="ov-card-head">
+                        <span class="ov-kicker">Prompt Trigger</span>
+                        <button type="button" class="copy-inline" id="copyPromptBtn">Copy Trigger</button>
+                      </div>
+                      <div class="prompt-box" id="promptBox"></div>
+
+                      <div class="ov-card-head" style="margin-top: 16px;">
+                        <span class="ov-kicker">Execution Pipeline</span>
+                        <span class="ov-hint">Click step to jump</span>
+                      </div>
+                      <div class="pipeline-flow" id="pipelineFlow"></div>
+                    </div>
+
+                    <div class="ov-card">
+                      <div class="ov-card-head">
+                        <span class="ov-kicker">Skill Execution Trace</span>
+                        <span class="sim-badge" id="simStatus">Ready</span>
+                      </div>
+                      <div class="sim-console" id="simConsole">
+                        <div class="sim-line sim-line--muted">Click Preview Trace to inspect real SKILL.md load and steps.</div>
+                      </div>
+
+                      <div class="ov-card-head" style="margin-top: 16px;">
+                        <span class="ov-kicker">Install Into Agent</span>
+                        <div class="target-pills" id="targetPills">
+                          <button type="button" class="target-pill is-active" data-target="agents">~/.agents</button>
+                          <button type="button" class="target-pill" data-target="claude">~/.claude</button>
+                          <button type="button" class="target-pill" data-target="nub">NubAgent</button>
+                        </div>
+                      </div>
+                      <div class="terminal-card">
+                        <div class="terminal-bar">
+                          <span class="term-title">PowerShell / Bash</span>
+                          <button type="button" class="copy-mini" id="copyInstallBtn">Copy</button>
+                        </div>
+                        <pre class="terminal-pre" id="installCmdPre"></pre>
+                      </div>
+
+                      <div class="ov-card-head" style="margin-top: 16px;">
+                        <span class="ov-kicker">Capabilities &amp; Tags</span>
+                      </div>
+                      <div class="insp-tags" id="inspTags"></div>
                     </div>
                   </div>
-                  <div class="terminal-card">
-                    <div class="terminal-bar">
-                      <span class="term-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> PowerShell / Bash</span>
-                      <button type="button" class="copy-mini" id="copyInstallBtn">Copy</button>
+                </div>
+
+                <div class="insp-panel" id="panel-graph" role="tabpanel" hidden>
+                  <div class="graph-shell">
+                    <div class="graph-head">
+                      <div>
+                        <span class="ov-kicker">Skill Dependency &amp; Routing Graph</span>
+                        <p class="graph-sub">Click any node to inspect it; lines show real SKILL.md cross-references.</p>
+                      </div>
+                      <div class="graph-legend">
+                        <span><i style="background:#1f68c1"></i>NubAgent</span>
+                        <span><i style="background:#a81d54"></i>Design &amp; Web</span>
+                        <span><i style="background:#0369a1"></i>Video &amp; Motion</span>
+                        <span><i style="background:#1e40af"></i>Agents &amp; Code</span>
+                      </div>
                     </div>
-                    <pre class="terminal-pre" id="installCmdPre"></pre>
-                  </div>
-
-                  <div class="ov-card-head" style="margin-top: 16px;">
-                    <span class="ov-kicker">Capabilities &amp; Tags</span>
-                  </div>
-                  <div class="insp-tags" id="inspTags"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 2: Interactive Skill Constellation Graph -->
-            <div class="insp-panel" id="panel-graph" role="tabpanel" hidden>
-              <div class="graph-shell">
-                <div class="graph-head">
-                  <div>
-                    <span class="ov-kicker">Skill Dependency &amp; Routing Graph</span>
-                    <p class="graph-sub">Click any node to inspect it; lines show how NubAgent &amp; personal playbooks chain together.</p>
-                  </div>
-                  <div class="graph-legend">
-                    <span><i style="background:#2f7ed8"></i>NubAgent</span>
-                    <span><i style="background:#d94680"></i>Design &amp; Web</span>
-                    <span><i style="background:#0284c7"></i>Video &amp; Motion</span>
-                    <span><i style="background:#1d4ed8"></i>Agents &amp; Code</span>
+                    <div class="graph-canvas-wrap">
+                      <svg id="skillGraphSvg" class="skill-graph-svg" viewBox="0 0 860 440" role="img" aria-label="Interactive skill graph"></svg>
+                    </div>
                   </div>
                 </div>
-                <div class="graph-canvas-wrap">
-                  <svg id="skillGraphSvg" class="skill-graph-svg" viewBox="0 0 860 440" aria-label="Interactive skill graph"></svg>
+
+                <div class="insp-panel" id="panel-markdown" role="tabpanel" hidden>
+                  <article class="md-render" id="mdRender">Loading SKILL.md...</article>
+                </div>
+
+                <div class="insp-panel" id="panel-raw" role="tabpanel" hidden>
+                  <div class="raw-toolbar">
+                    <span class="raw-meta-wrap"><img src="./assets/ui/icons/md.svg" width="16" height="16" alt="" aria-hidden="true" /><span id="rawMeta">SKILL.md</span></span>
+                    <button type="button" class="copy-mini" id="copyRawBtn">Copy Full SKILL.md</button>
+                  </div>
+                  <pre class="raw-pre" id="rawPre">Loading...</pre>
                 </div>
               </div>
-            </div>
-
-            <!-- Panel 3: Rendered Markdown -->
-            <div class="insp-panel" id="panel-markdown" role="tabpanel" hidden>
-              <article class="md-render" id="mdRender">Loading SKILL.md...</article>
-            </div>
-
-            <!-- Panel 4: Raw Markdown Source -->
-            <div class="insp-panel" id="panel-raw" role="tabpanel" hidden>
-              <div class="raw-toolbar">
-                <span class="raw-meta-wrap"><img src="./assets/ui/icons/md.svg" width="16" height="16" alt="" aria-hidden="true" /><span id="rawMeta">SKILL.md</span></span>
-                <button type="button" class="copy-mini" id="copyRawBtn">Copy Full SKILL.md</button>
-              </div>
-              <pre class="raw-pre" id="rawPre">Loading...</pre>
             </div>
           </div>
         </div>
@@ -218,41 +232,46 @@
     </section>
   </main>
 
-  <!-- Floating NubOS Dock -->
-  <nav class="os-dock" aria-label="Quick pack dock">
-    <button type="button" class="dock-item is-active" data-dock-cat="All">
-      <span class="dock-dot" style="--c:#2f7ed8"></span>
-      <span>All 21</span>
-    </button>
-    <button type="button" class="dock-item" data-dock-cat="NubAgent">
-      <span class="dock-dot" style="--c:#6bb1ff"></span>
-      <span>NubAgent</span>
-    </button>
-    <button type="button" class="dock-item" data-dock-cat="Design & Web">
-      <span class="dock-dot" style="--c:#ff6fa5"></span>
-      <span>Design &amp; Web</span>
-    </button>
-    <button type="button" class="dock-item" data-dock-cat="Video & Motion">
-      <span class="dock-dot" style="--c:#0ea5e9"></span>
-      <span>Video &amp; Motion</span>
-    </button>
-    <button type="button" class="dock-item" data-dock-cat="Agents & Code">
-      <span class="dock-dot" style="--c:#1a3d6b"></span>
-      <span>Agents &amp; Code</span>
-    </button>
-    <span class="dock-sep" aria-hidden="true"></span>
-    <button type="button" class="dock-item" id="dockCmdBtn" aria-label="Command Palette">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg>
-      <span>K</span>
-    </button>
-  </nav>
+  <footer class="footer closing footer--dark ground-inverse" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--word">
+        <div class="section-head"><h2 id="close-h">Browse skills</h2></div>
+        <a class="btn btn--primary btn--xl btn--wide" href="#workbench">Browse skills</a>
+      </div>
+      <div class="closing__links">
+        <div class="grid">
+          <div class="span-6">
+            <a class="footer__mark" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>NubAgent Skill OS</a>
+          </div>
+          <div class="span-3 start-7 footer__col">
+            <h4>Archive</h4>
+            <ul>
+              <li><a href="#workbench">Workbench</a></li>
+              <li><a href="#workbench" id="footGraphLink">Skill Graph</a></li>
+            </ul>
+          </div>
+          <div class="span-3 footer__col">
+            <h4>Links</h4>
+            <ul>
+              <li><a href="https://github.com/DevvGwardo/skills-nub-lol" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://gwardo.nub.lol" target="_blank" rel="noopener noreferrer">gwardo.nub.lol</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__legal">
+          <span>NubAgent &amp; DevvGwardo · Public SKILL.md archive</span>
+          <span>skills.nub.lol</span>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <!-- Cmd+K Command Palette -->
   <div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Skill command palette" hidden>
     <div class="cmd-backdrop" id="cmdBackdrop"></div>
     <div class="cmd-panel">
       <div class="cmd-input-row">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <label for="cmdInput" class="sr-only">Search skills</label>
         <input type="text" id="cmdInput" placeholder="Type a skill name, capability, or pack..." autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
@@ -291,6 +310,8 @@
 
   <div class="os-toast" id="osToast" role="status" aria-live="polite" hidden></div>
 
+  <script type="module" src="assets/system.js"></script>
+  <script type="module" src="assets/motion/motion.js"></script>
   <script src="./vendor/mascot-engine.js"></script>
   <script src="./skills-data.js"></script>
   <script src="./app.js"></script>
