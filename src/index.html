@@ -1,228 +1,237 @@
 <!DOCTYPE html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="site-kind" content="software" />
-  <meta name="page-type" content="software" />
-  <title>NubAgent Skill OS: 21 SKILL.md playbooks for AI agents</title>
-  <meta name="description" content="Interactive NubAgent Desktop archive of 21 SKILL.md playbooks — preview traces, inspect rendered Markdown, explore skill chains, and install in one click." />
-  <meta property="og:title" content="NubAgent Skill OS: 21 SKILL.md playbooks for AI agents" />
-  <meta property="og:description" content="21 portable SKILL.md playbooks inside an interactive NubAgent Desktop workbench." />
+  <meta name="color-scheme" content="light dark" />
+  <title>Nub Skills — 22 audited SKILL.md playbooks for AI agents</title>
+  <meta name="description" content="Reputable, battle-tested agent skills you can drop into any repo. Inspect real SKILL.md playbooks, trace execution steps, and install in one command." />
+  <meta property="og:title" content="Nub Skills — 22 audited SKILL.md playbooks for AI agents" />
+  <meta property="og:description" content="Reputable, battle-tested agent skills for Claude Code, Codex, Antigravity, OpenCode and Hermes." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://skills.nub.lol/" />
-  <meta name="theme-color" content="#eef4ff" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/system.css" />
-  <link rel="stylesheet" href="assets/motion/motion.css" />
-  <style>
-  :root {
-    --p-bg: #eef4ff; --p-surface: #ffffff; --p-ink: #1a3d6b; --p-muted: #486891;
-    --p-accent: #1f68c1; --p-accent-ink: #ffffff; --p-action: #1f68c1; --p-action-ink: #ffffff;
-    --p-inv-bg: #102440; --p-inv-surface: #183155; --p-inv-ink: #eef4ff; --p-inv-muted: #9ecdff;
-    --p-inv-accent: #eef4ff; --p-inv-accent-ink: #102440; --p-inv-action: #1f68c1; --p-inv-action-ink: #ffffff;
-    --font-display: "Manrope", system-ui, sans-serif;
-    --font-text: "Manrope", system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    --display-weight: 700;
-    --display-tracking: -0.035em;
-    --display-tracking-xl: -0.045em;
-  }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- NubAgent Desktop Top Bar -->
-  <header class="nav nav--centre">
-    <div class="wrap nav__bar">
-      <a class="skip-link" href="#top">Skip to content</a>
-      <a class="nav__logo os-brand" id="brandLockup" href="#top" title="Click Nub Agent">
-        <span class="os-brand-mascot" id="brandMascotHost" aria-hidden="true"></span>
-        <span>NubAgent</span>
+  <a class="x-skip-link" href="#top">Skip to content</a>
+
+  <!-- ============================== Header ============================== -->
+  <header class="x-header" id="siteHeader">
+    <div class="x-header-inner">
+      <a class="x-brand" id="brandLockup" href="#top" title="Nub Skills">
+        <span class="nub-mascot-host x-brand-mascot" id="brandMascotHost" aria-hidden="true"></span>
+        <span>Nub Skills</span>
       </a>
 
-      <nav class="nav__links" aria-label="Main">
-        <div class="nav__item"><a class="nav__link" href="#workbench">Workbench</a></div>
-        <div class="nav__item"><a class="nav__link" href="#workbench" id="navCmdLink">Search</a></div>
-        <div class="nav__item"><a class="nav__link" href="#workbench" id="stackBtn">Stack (<span id="stackCount">0</span>)</a></div>
-        <div class="nav__item"><a class="nav__link" href="https://github.com/DevvGwardo/skills-nub-lol" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      <nav class="x-nav" aria-label="Main">
+        <a href="#workbench">Workbench</a>
+        <a href="#run-skill">Live Runner</a>
+        <a href="#collections">Collections</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/DevvGwardo/skills-nub-lol" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
       </nav>
 
-      <div class="nav__actions">
-        <a class="btn btn--primary" href="#workbench">Browse skills</a>
+      <div class="x-header-actions">
+        <button type="button" class="x-icon-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle theme" aria-pressed="false">
+          <svg class="x-theme-icon x-theme-icon--sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="x-theme-icon x-theme-icon--moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <button type="button" class="x-pill-btn x-pill-btn--soft" id="stackBtn">Stack (<span id="stackCount">0</span>)</button>
+        <button type="button" class="x-pill-btn x-pill-btn--dark" id="navCmdBtn">Search ⌘K</button>
+        <button type="button" class="x-mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
       </div>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero + Workbench -->
-    <section class="section os-hero-sec" id="workbench" aria-labelledby="hero-h">
-      <div class="wrap">
-        <div class="os-hero-head">
-          <div class="os-hero-copy">
-            <h1 id="hero-h">NubAgent skill archive</h1>
-            <p class="os-hero-lead">21 portable SKILL.md playbooks across four packs. Inspect real execution steps, graph dependencies, and install commands.</p>
-          </div>
-          <div class="os-hero-tools">
-            <button type="button" class="btn btn--secondary cmd-trigger" id="cmdTrigger">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <span>Search skills (Ctrl+K)</span>
-            </button>
-          </div>
+  <div class="x-mobile-drawer" id="mobileDrawer" hidden>
+    <nav class="x-mobile-nav" aria-label="Mobile">
+      <a href="#workbench">Workbench</a>
+      <a href="#run-skill">Live Runner</a>
+      <a href="#collections">Collections</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/DevvGwardo/skills-nub-lol" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+    <div class="x-mobile-actions">
+      <button type="button" class="x-pill-btn x-pill-btn--soft" id="mobileStackBtn">Stack (<span id="mobileStackCount">0</span>)</button>
+      <button type="button" class="x-pill-btn x-pill-btn--dark" id="mobileCmdBtn">Search ⌘K</button>
+      <button type="button" class="x-link-btn" data-theme-toggle>Toggle theme</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================== Hero + Workbench ============================== -->
+    <section class="x-hero" id="top">
+      <div class="x-hero-inner">
+        <a class="x-announce-pill" href="#workbench"><strong>22 audited skills</strong> · Ready for Claude, Codex, Antigravity &amp; OpenCode <span class="x-announce-arrow" aria-hidden="true">↗</span></a>
+
+        <h1 class="x-hero-title">Meet <span class="nub-mascot-host x-hero-mascot" id="heroMascotHost" role="button" tabindex="0" aria-label="Nub mascot"></span> Nub Skills</h1>
+        <p class="x-hero-sub">Reputable, battle-tested agent skills you can drop into any repo. Inspect real SKILL.md playbooks, trace execution steps, and install in one command.</p>
+
+        <div class="x-hero-ctas">
+          <a class="x-pill-btn x-pill-btn--navy x-pill-btn--lg" href="#workbench">Explore 22 skills</a>
+          <button type="button" class="x-pill-btn x-pill-btn--soft x-pill-btn--lg" id="cmdTrigger">Search skills · ⌘K</button>
         </div>
 
-        <!-- NubAgent Desktop Window -->
-        <div class="os-window" role="region" aria-label="NubAgent Skill Studio">
-          <div class="win-titlebar">
-            <div class="win-dots" aria-hidden="true">
-              <span class="dot dot--red"></span>
-              <span class="dot dot--amber"></span>
-              <span class="dot dot--green"></span>
+        <!-- Desktop window -->
+        <div class="x-window" id="workbench" role="region" aria-label="Nub Skills Workbench">
+          <div class="x-win-bar">
+            <div class="x-win-dots" aria-hidden="true">
+              <span class="x-dot x-dot--red"></span>
+              <span class="x-dot x-dot--amber"></span>
+              <span class="x-dot x-dot--green"></span>
             </div>
-            <div class="win-path" id="winPath">
-              <span>~/.agents/skills/</span><strong id="winPathSlug">argon-pc-subagent</strong><span>/SKILL.md</span>
-            </div>
-            <div class="win-status">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span id="winStatusText">21 of 21 skills</span>
-            </div>
+            <div class="x-win-path" id="winPath">~/.agents/skills/<strong id="winPathSlug">agent-text-ablation</strong>/SKILL.md</div>
+            <div class="x-win-status"><span class="x-status-dot" aria-hidden="true"></span><span id="winStatusText">22 of 22 skills</span></div>
           </div>
 
-          <div class="win-body">
-            <!-- Left Sidebar -->
-            <aside class="sidebar" aria-label="Skill explorer">
-              <div class="sidebar-mascot-card" id="coreMascotCard" role="button" tabindex="0" title="Click Nub Agent">
-                <div class="sidebar-mascot-host" id="coreMascotHost"></div>
-                <div class="sidebar-mascot-speech">
-                  <span class="speech-tag" id="mascotMoodTag">NubAgent Ready</span>
-                  <p id="mascotSpeech">Pick a skill or press Ctrl+K</p>
-                </div>
+          <div class="x-win-body">
+            <aside class="x-sidebar" aria-label="Skill explorer">
+              <div class="x-pinned-grid">
+                <button type="button" class="x-pinned-tile" data-pinned-id="agent-text-ablation" aria-label="Open agent-text-ablation">
+                  <span class="nub-mascot-host x-pinned-mascot" id="pinnedMascot0" aria-hidden="true"></span>
+                  <span>Ablation</span>
+                </button>
+                <button type="button" class="x-pinned-tile" data-pinned-id="blueprint" aria-label="Open blueprint">
+                  <span class="nub-mascot-host x-pinned-mascot" id="pinnedMascot1" aria-hidden="true"></span>
+                  <span>Blueprint</span>
+                </button>
+                <button type="button" class="x-pinned-tile" data-pinned-id="ui-eval-loop" aria-label="Open ui-eval-loop">
+                  <span class="nub-mascot-host x-pinned-mascot" id="pinnedMascot2" aria-hidden="true"></span>
+                  <span>UI Eval</span>
+                </button>
               </div>
 
-              <div class="sidebar-search-wrap">
-                <label for="sidebarSearch" class="field-lbl">Filter skills</label>
-                <input type="search" id="sidebarSearch" class="sidebar-search" placeholder="Search by name or tag..." autocomplete="off" />
+              <div class="x-sidebar-search-wrap">
+                <label for="sidebarSearch" class="sr-only">Filter skills</label>
+                <input type="search" id="sidebarSearch" class="x-sidebar-search" placeholder="Filter 22 skills..." autocomplete="off" />
               </div>
 
-              <div class="pack-pills" id="packPills" role="tablist" aria-label="Skill packs"></div>
+              <div class="x-pack-pills" id="packPills" role="tablist" aria-label="Skill packs"></div>
 
-              <div class="skill-tree" id="skillTree" role="listbox" aria-label="Skills list"></div>
-              <div class="tree-pager" id="treePager">
-                <button type="button" class="pack-pill" id="treePrevBtn">Prev</button>
-                <span class="ov-hint" id="treePageInfo">1 / 3</span>
-                <button type="button" class="pack-pill" id="treeNextBtn">Next</button>
+              <div class="x-skill-tree" id="skillTree" role="listbox" aria-label="Skills list"></div>
+
+              <div class="x-tree-pager" id="treePager">
+                <button type="button" class="x-pager-btn" id="treePrevBtn" aria-label="Previous page of skills">Prev</button>
+                <span class="x-pager-info" id="treePageInfo">1 / 3</span>
+                <button type="button" class="x-pager-btn" id="treeNextBtn" aria-label="Next page of skills">Next</button>
               </div>
             </aside>
 
-            <!-- Right Stage -->
-            <div class="inspector" id="inspector">
-              <div class="insp-head">
-                <div class="insp-art" id="inspArt" aria-hidden="true"></div>
-                <div class="insp-title-row">
-                  <div class="insp-badges" id="inspBadges"></div>
-                  <h2 class="insp-title" id="inspTitle">argon-pc-subagent</h2>
-                  <p class="insp-desc" id="inspDesc"></p>
+            <div class="x-stage" id="inspector">
+              <div class="x-stage-card x-insp-head">
+                <div class="nub-mascot-host x-insp-mascot" id="inspMascotHost" aria-hidden="true"></div>
+                <div class="x-insp-meta">
+                  <div class="x-insp-badges" id="inspBadges"></div>
+                  <h2 class="x-insp-title" id="inspTitle">agent-text-ablation</h2>
+                  <p class="x-insp-desc" id="inspDesc">Audit agent-facing docs, rules, and skills, convert every enforceable claim into types, lints, tests, or CI, then run a pre-registered blinded ablation to prove which remaining text earns its context window.</p>
                 </div>
-                <div class="insp-cta">
-                  <button type="button" class="btn btn--primary" id="simulateBtn">Preview Trace</button>
-                  <button type="button" class="btn btn--secondary" id="toggleStackBtn">Add to Stack</button>
+                <div class="x-insp-actions">
+                  <button type="button" class="x-pill-btn x-pill-btn--navy" id="simulateBtn">Preview Trace</button>
+                  <button type="button" class="x-pill-btn x-pill-btn--soft" id="toggleStackBtn">Add to Stack</button>
                 </div>
               </div>
 
-              <div class="insp-tabs" role="tablist" aria-label="Inspector views">
-                <button type="button" class="insp-tab is-active" data-tab="overview" role="tab" aria-selected="true">Overview &amp; Trace</button>
-                <button type="button" class="insp-tab" data-tab="graph" role="tab" aria-selected="false">Skill Graph</button>
-                <button type="button" class="insp-tab" data-tab="markdown" role="tab" aria-selected="false">Rendered SKILL.md</button>
-                <button type="button" class="insp-tab" data-tab="raw" role="tab" aria-selected="false">Raw Source</button>
-                <span class="insp-tab-spacer"></span>
-                <button type="button" class="insp-raw-link" id="copyUrlBtn">Copy URL</button>
-                <a class="insp-raw-link" id="openRawLink" href="./skills/argon-pc-subagent/SKILL.md" target="_blank" rel="noopener noreferrer">Open .md</a>
+              <div class="x-tabs" role="tablist" aria-label="Inspector views">
+                <button type="button" class="x-tab is-active" id="tab-overview" data-tab="overview" role="tab" aria-selected="true" aria-controls="panel-overview" tabindex="0">Overview</button>
+                <button type="button" class="x-tab" id="tab-graph" data-tab="graph" role="tab" aria-selected="false" aria-controls="panel-graph" tabindex="-1">Graph</button>
+                <button type="button" class="x-tab" id="tab-markdown" data-tab="markdown" role="tab" aria-selected="false" aria-controls="panel-markdown" tabindex="-1">Markdown</button>
+                <button type="button" class="x-tab" id="tab-raw" data-tab="raw" role="tab" aria-selected="false" aria-controls="panel-raw" tabindex="-1">Raw</button>
+                <span class="x-tabs-right">
+                  <button type="button" class="x-link-btn" id="copyUrlBtn">Copy URL</button>
+                  <a class="x-link-btn" id="openRawLink" href="./skills/agent-text-ablation/SKILL.md" target="_blank" rel="noopener noreferrer">Open .md ↗</a>
+                </span>
               </div>
 
-              <div class="insp-panels">
-                <div class="insp-panel is-active" id="panel-overview" role="tabpanel">
-                  <div class="overview-grid">
-                    <div class="ov-card">
-                      <div class="ov-card-head">
-                        <span class="ov-kicker">Prompt Trigger</span>
-                        <button type="button" class="copy-inline" id="copyPromptBtn">Copy Trigger</button>
+              <div class="x-panels">
+                <div class="x-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+                  <div class="x-overview-grid">
+                    <div class="x-stage-card">
+                      <div class="x-card-head">
+                        <h3 class="x-kicker">Prompt Trigger</h3>
+                        <button type="button" class="x-link-btn" id="copyPromptBtn">Copy trigger</button>
                       </div>
-                      <div class="prompt-box" id="promptBox"></div>
+                      <div class="x-prompt-box" id="promptBox">Prove which AGENTS.md, rules, and SKILL.md text actually earns its context window</div>
 
-                      <div class="ov-card-head" style="margin-top: 16px;">
-                        <span class="ov-kicker">Execution Pipeline</span>
-                        <span class="ov-hint">Click step to jump</span>
+                      <div class="x-card-head x-card-head--spaced">
+                        <h3 class="x-kicker">Execution Pipeline</h3>
+                        <span class="x-hint">Click a step to jump</span>
                       </div>
-                      <div class="pipeline-flow" id="pipelineFlow"></div>
+                      <div class="x-pipeline" id="pipelineFlow"></div>
                     </div>
 
-                    <div class="ov-card">
-                      <div class="ov-card-head">
-                        <span class="ov-kicker">Skill Execution Trace</span>
-                        <span class="sim-badge" id="simStatus">Ready</span>
+                    <div class="x-stage-card">
+                      <div class="x-card-head">
+                        <h3 class="x-kicker">Skill Execution Trace</h3>
+                        <span class="x-sim-badge" id="simStatus" aria-live="polite">Ready</span>
                       </div>
-                      <div class="sim-console" id="simConsole">
-                        <div class="sim-line sim-line--muted">Click Preview Trace to inspect real SKILL.md load and steps.</div>
-                      </div>
-
-                      <div class="ov-card-head" style="margin-top: 16px;">
-                        <span class="ov-kicker">Install Into Agent</span>
-                        <div class="target-pills" id="targetPills">
-                          <button type="button" class="target-pill is-active" data-target="agents">~/.agents</button>
-                          <button type="button" class="target-pill" data-target="claude">~/.claude</button>
-                          <button type="button" class="target-pill" data-target="nub">NubAgent</button>
-                        </div>
-                      </div>
-                      <div class="terminal-card">
-                        <div class="terminal-bar">
-                          <span class="term-title">PowerShell / Bash</span>
-                          <button type="button" class="copy-mini" id="copyInstallBtn">Copy</button>
-                        </div>
-                        <pre class="terminal-pre" id="installCmdPre"></pre>
+                      <div class="x-sim-console" id="simConsole">
+                        <div class="x-sim-line x-sim-line--muted">Click Preview Trace to inspect the SKILL.md load and execution gates.</div>
                       </div>
 
-                      <div class="ov-card-head" style="margin-top: 16px;">
-                        <span class="ov-kicker">Capabilities &amp; Tags</span>
+                      <div class="x-card-head x-card-head--spaced">
+                        <h3 class="x-kicker">Install Into Agent</h3>
+                        <div class="x-target-pills" id="targetPills">
+                          <button type="button" class="x-target-pill is-active" data-target="agents">~/.agents</button>
+                          <button type="button" class="x-target-pill" data-target="claude">~/.claude</button>
+                          <button type="button" class="x-target-pill" data-target="nub">NubAgent</button>
+                        </div>
                       </div>
-                      <div class="insp-tags" id="inspTags"></div>
+                      <div class="x-terminal">
+                        <div class="x-term-bar">
+                          <span class="x-term-title">PowerShell / Bash</span>
+                          <button type="button" class="x-link-btn" id="copyInstallBtn">Copy</button>
+                        </div>
+                        <pre class="x-term-pre" id="installCmdPre">mkdir -p ~/.agents/skills/agent-text-ablation &amp;&amp; curl -fsSL https://skills.nub.lol/skills/agent-text-ablation/SKILL.md -o ~/.agents/skills/agent-text-ablation/SKILL.md</pre>
+                      </div>
+
+                      <div class="x-card-head x-card-head--spaced">
+                        <h3 class="x-kicker">Capabilities &amp; Tags</h3>
+                      </div>
+                      <div class="x-tag-list" id="inspTags"></div>
                     </div>
                   </div>
                 </div>
 
-                <div class="insp-panel" id="panel-graph" role="tabpanel" hidden>
-                  <div class="graph-shell">
-                    <div class="graph-head">
+                <div class="x-panel" id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" hidden>
+                  <div class="x-stage-card">
+                    <div class="x-graph-head">
                       <div>
-                        <span class="ov-kicker">Skill Dependency &amp; Routing Graph</span>
-                        <p class="graph-sub">Click any node to inspect it; lines show real SKILL.md cross-references.</p>
+                        <h3 class="x-kicker">Skill Dependency &amp; Routing Graph</h3>
+                        <p class="x-hint">Click any node to inspect it. Edges are real SKILL.md cross-references.</p>
                       </div>
-                      <div class="graph-legend">
-                        <span><i style="background:#1f68c1"></i>NubAgent</span>
-                        <span><i style="background:#a81d54"></i>Design &amp; Web</span>
-                        <span><i style="background:#0369a1"></i>Video &amp; Motion</span>
-                        <span><i style="background:#1e40af"></i>Agents &amp; Code</span>
+                      <div class="x-graph-legend">
+                        <span class="x-legend-item"><i class="x-legend-dot x-legend-dot--core" aria-hidden="true"></i>NubAgent</span>
+                        <span class="x-legend-item"><i class="x-legend-dot x-legend-dot--design" aria-hidden="true"></i>Design &amp; Web</span>
+                        <span class="x-legend-item"><i class="x-legend-dot x-legend-dot--video" aria-hidden="true"></i>Video &amp; Motion</span>
+                        <span class="x-legend-item"><i class="x-legend-dot x-legend-dot--code" aria-hidden="true"></i>Agents &amp; Code</span>
                       </div>
                     </div>
-                    <div class="graph-canvas-wrap">
-                      <svg id="skillGraphSvg" class="skill-graph-svg" viewBox="0 0 860 440" role="img" aria-label="Interactive skill graph"></svg>
-                    </div>
+                    <svg id="skillGraphSvg" class="x-graph-svg" viewBox="0 0 860 440" role="img" aria-label="Interactive skill graph"></svg>
                   </div>
                 </div>
 
-                <div class="insp-panel" id="panel-markdown" role="tabpanel" hidden>
-                  <article class="md-render" id="mdRender">Loading SKILL.md...</article>
+                <div class="x-panel" id="panel-markdown" role="tabpanel" aria-labelledby="tab-markdown" hidden>
+                  <div class="x-stage-card">
+                    <article class="x-md-render" id="mdRender">Loading SKILL.md...</article>
+                  </div>
                 </div>
 
-                <div class="insp-panel" id="panel-raw" role="tabpanel" hidden>
-                  <div class="raw-toolbar">
-                    <span class="raw-meta-wrap"><img src="./assets/ui/icons/md.svg" width="16" height="16" alt="" aria-hidden="true" /><span id="rawMeta">SKILL.md</span></span>
-                    <button type="button" class="copy-mini" id="copyRawBtn">Copy Full SKILL.md</button>
+                <div class="x-panel" id="panel-raw" role="tabpanel" aria-labelledby="tab-raw" hidden>
+                  <div class="x-stage-card">
+                    <div class="x-raw-bar">
+                      <span id="rawMeta">SKILL.md</span>
+                      <button type="button" class="x-link-btn" id="copyRawBtn">Copy full SKILL.md</button>
+                    </div>
+                    <pre class="x-raw-pre" id="rawPre">Loading...</pre>
                   </div>
-                  <pre class="raw-pre" id="rawPre">Loading...</pre>
                 </div>
               </div>
             </div>
@@ -230,88 +239,277 @@
         </div>
       </div>
     </section>
+
+    <!-- ============================== Live Runner ============================== -->
+    <section class="x-section x-demo-sec" id="run-skill" aria-labelledby="demo-h">
+      <div class="x-sec-head">
+        <span class="x-kicker-pill">● LIVE PLAYBOOK RUNNER</span>
+        <h2 id="demo-h">Run a skill, not a prompt</h2>
+        <p class="x-sec-sub">Every skill encodes a repeatable workflow with hard verification gates. Pick a playbook and watch an agent run it end to end.</p>
+        <p class="x-demo-note">SIMULATED RUNNER · Scripted from real SKILL.md steps, zero network calls.</p>
+      </div>
+
+      <div class="x-demo-grid">
+        <div class="x-demo-picker">
+          <div class="x-demo-cards" id="demoCards"></div>
+          <div class="x-demo-chips">
+            <span class="x-demo-chip">Drop-in SKILL.md</span>
+            <span class="x-demo-chip">Visual QA</span>
+            <span class="x-demo-chip">Zero bloat</span>
+            <span class="x-demo-chip">Reproducible</span>
+            <span class="x-demo-chip">Multi-agent</span>
+            <span class="x-demo-chip">Cross-CLI</span>
+          </div>
+        </div>
+
+        <div class="x-demo-window">
+          <div class="x-demo-win-bar">
+            <div class="x-win-dots" aria-hidden="true">
+              <span class="x-dot x-dot--red"></span>
+              <span class="x-dot x-dot--amber"></span>
+              <span class="x-dot x-dot--green"></span>
+            </div>
+            <span class="x-demo-win-title">Skill Runner · Computer View</span>
+            <span class="x-demo-status-pill" id="demoStatusBadge" aria-live="polite">READY</span>
+          </div>
+
+          <div class="x-demo-win-head">
+            <div class="x-demo-agent-badge" id="demoAgentBadge">AT</div>
+            <div class="x-demo-agent-info">
+              <strong id="demoSkillName">agent-text-ablation</strong>
+              <span id="demoSkillMeta">Personal · Agents &amp; Code · 144 lines</span>
+            </div>
+            <button type="button" class="x-pill-btn x-pill-btn--navy" id="demoRunBtn">Run ↗</button>
+          </div>
+
+          <div class="x-demo-prompt-bar">
+            <span class="x-demo-prompt-label">TRIGGER</span>
+            <div class="x-demo-prompt-text" id="demoPromptText">Prove which AGENTS.md, rules, and SKILL.md text actually earns its context window</div>
+          </div>
+
+          <div class="x-demo-split">
+            <div class="x-demo-timeline-wrap">
+              <div class="x-demo-timeline-head">
+                <span class="x-demo-timeline-title">RUN TIMELINE</span>
+                <span id="demoStepCount">0 / 6</span>
+              </div>
+              <div class="x-demo-progress"><div class="x-demo-progress-bar" id="demoProgressBar"></div></div>
+              <ol class="x-demo-timeline" id="demoTimeline" aria-live="polite"></ol>
+            </div>
+
+            <div class="x-demo-artifact">
+              <span class="x-demo-artifact-kicker">ARTIFACT</span>
+              <div class="x-demo-artifact-body" id="demoArtifactBody">
+                <p class="x-demo-artifact-empty">Run the playbook to render its verification artifact.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Collections ============================== -->
+    <section class="x-section" id="collections" aria-labelledby="collections-h">
+      <div class="x-sec-head">
+        <span class="x-kicker-pill">CURATED PACKS</span>
+        <h2 id="collections-h">Everything you'd want in a skill library</h2>
+        <p class="x-sec-sub">Four curated packs covering NubAgent core, frontend craft, video motion, and disciplined code review.</p>
+      </div>
+
+      <div class="x-collections-grid">
+        <button type="button" class="x-collection-card" data-filter-category="NubAgent" aria-label="Filter the workbench by NubAgent, 4 skills">
+          <span class="x-collection-top">
+            <span class="x-collection-name">NubAgent</span>
+            <span class="x-collection-count">4 skills</span>
+          </span>
+          <span class="x-collection-tag">Core</span>
+          <span class="x-collection-desc">Mascots, evidence reports, and visual QA for the core desktop agent loop.</span>
+          <span class="x-collection-skills">
+            <span class="x-mini-pill">argon-pc-subagent</span>
+            <span class="x-mini-pill">blueprint</span>
+            <span class="x-mini-pill">nub-mascot</span>
+            <span class="x-mini-pill">ui-eval-loop</span>
+          </span>
+          <span class="x-collection-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="x-collection-card" data-filter-category="Design &amp; Web" aria-label="Filter the workbench by Design and Web, 7 skills">
+          <span class="x-collection-top">
+            <span class="x-collection-name">Design &amp; Web</span>
+            <span class="x-collection-count">7 skills</span>
+          </span>
+          <span class="x-collection-tag">Craft &amp; Cloning</span>
+          <span class="x-collection-desc">Art direction, site cloning, shader extraction, and jury-grade critique.</span>
+          <span class="x-collection-skills">
+            <span class="x-mini-pill">awwwards</span>
+            <span class="x-mini-pill">clone-site</span>
+            <span class="x-mini-pill">design-taste-frontend</span>
+            <span class="x-mini-pill">dom-clone</span>
+            <span class="x-mini-pill">jury</span>
+            <span class="x-mini-pill">remix-site</span>
+            <span class="x-mini-pill">shader-extract</span>
+          </span>
+          <span class="x-collection-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="x-collection-card" data-filter-category="Video &amp; Motion" aria-label="Filter the workbench by Video and Motion, 6 skills">
+          <span class="x-collection-top">
+            <span class="x-collection-name">Video &amp; Motion</span>
+            <span class="x-collection-count">6 skills</span>
+          </span>
+          <span class="x-collection-tag">HyperFrames</span>
+          <span class="x-collection-desc">HyperFrames video, 450+ blocks, media sourcing, and frame-by-frame rebuilds.</span>
+          <span class="x-collection-skills">
+            <span class="x-mini-pill">hyperframes</span>
+            <span class="x-mini-pill">hyperframes-cli</span>
+            <span class="x-mini-pill">hyperframes-registry</span>
+            <span class="x-mini-pill">media-use</span>
+            <span class="x-mini-pill">reverse-any-video</span>
+            <span class="x-mini-pill">style-sampling</span>
+          </span>
+          <span class="x-collection-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="x-collection-card" data-filter-category="Agents &amp; Code" aria-label="Filter the workbench by Agents and Code, 5 skills">
+          <span class="x-collection-top">
+            <span class="x-collection-name">Agents &amp; Code</span>
+            <span class="x-collection-count">5 skills</span>
+          </span>
+          <span class="x-collection-tag">Ablation &amp; Review</span>
+          <span class="x-collection-desc">Context pruning, parallel code review, local bridges, and clean-code hygiene.</span>
+          <span class="x-collection-skills">
+            <span class="x-mini-pill">agent-text-ablation</span>
+            <span class="x-mini-pill">code-review</span>
+            <span class="x-mini-pill">gemini-local-fs</span>
+            <span class="x-mini-pill">no-comments</span>
+            <span class="x-mini-pill">poteto-mode</span>
+          </span>
+          <span class="x-collection-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================== Install ============================== -->
+    <section class="x-section x-install-sec" id="install" aria-labelledby="install-h">
+      <div class="x-sec-head">
+        <span class="x-kicker-pill">QUICK INSTALL</span>
+        <h2 id="install-h">Drop into any agent in seconds</h2>
+        <p class="x-sec-sub">Standard SKILL.md format. Works cleanly with Claude Code, Codex, Antigravity, OpenCode, and Hermes.</p>
+      </div>
+
+      <div class="x-install-grid">
+        <div class="x-install-card">
+          <div class="x-install-head">
+            <span class="x-install-step">01</span>
+            <h3 class="x-install-title">Single Skill</h3>
+          </div>
+          <p class="x-install-desc">Pull one audited SKILL.md straight into your agent's skills directory. No package manager required.</p>
+          <div class="x-code">
+            <code id="quickCmd1">curl -fsSL https://skills.nub.lol/skills/blueprint/SKILL.md -o ~/.agents/skills/blueprint/SKILL.md</code>
+            <button type="button" class="x-link-btn" id="quickCopy1">Copy</button>
+          </div>
+        </div>
+
+        <div class="x-install-card">
+          <div class="x-install-head">
+            <span class="x-install-step">02</span>
+            <h3 class="x-install-title">Clone Full Archive</h3>
+          </div>
+          <p class="x-install-desc">Grab all 22 playbooks with their source skills, install scripts, and history in one clone.</p>
+          <div class="x-code">
+            <code id="quickCmd2">git clone https://github.com/DevvGwardo/skills-nub-lol.git</code>
+            <button type="button" class="x-link-btn" id="quickCopy2">Copy</button>
+          </div>
+        </div>
+
+        <div class="x-install-card">
+          <div class="x-install-head">
+            <span class="x-install-step">03</span>
+            <h3 class="x-install-title">Custom Stack Builder</h3>
+          </div>
+          <p class="x-install-desc">Pick only the playbooks your agents need, then copy one installer that sets up the whole stack.</p>
+          <button type="button" class="x-pill-btn x-pill-btn--navy" id="openStackFromInstallBtn">Open Stack Builder</button>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer closing footer--dark ground-inverse" aria-labelledby="close-h">
-    <div class="wrap">
-      <div class="closing__cta close--word">
-        <div class="section-head"><h2 id="close-h">Browse skills</h2></div>
-        <a class="btn btn--primary btn--xl btn--wide" href="#workbench">Browse skills</a>
+  <!-- ============================== Footer ============================== -->
+  <footer class="x-footer">
+    <div class="x-footer-cta">
+      <span class="x-kicker-pill">READY WHEN YOU ARE</span>
+      <h2>Ready to upgrade your agents?</h2>
+      <div class="x-footer-ctas">
+        <a class="x-pill-btn x-pill-btn--navy x-pill-btn--lg" href="#workbench">Browse 22 skills</a>
+        <a class="x-pill-btn x-pill-btn--soft x-pill-btn--lg" href="https://github.com/DevvGwardo/skills-nub-lol" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
       </div>
-      <div class="closing__links">
-        <div class="grid">
-          <div class="span-6">
-            <a class="footer__mark" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>NubAgent Skill OS</a>
-          </div>
-          <div class="span-3 start-7 footer__col">
-            <h4>Archive</h4>
-            <ul>
-              <li><a href="#workbench">Workbench</a></li>
-              <li><a href="#workbench" id="footGraphLink">Skill Graph</a></li>
-            </ul>
-          </div>
-          <div class="span-3 footer__col">
-            <h4>Links</h4>
-            <ul>
-              <li><a href="https://github.com/DevvGwardo/skills-nub-lol" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              <li><a href="https://gwardo.nub.lol" target="_blank" rel="noopener noreferrer">gwardo.nub.lol</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer__legal">
-          <span>NubAgent &amp; DevvGwardo · Public SKILL.md archive</span>
-          <span>skills.nub.lol</span>
-        </div>
+    </div>
+
+    <div class="x-footer-bar">
+      <a class="x-footer-brand" href="#top">
+        <span class="nub-mascot-host x-footer-mascot" id="footerMascotHost" aria-hidden="true"></span>
+        <span>Nub Skills</span>
+      </a>
+
+      <nav class="x-footer-nav" aria-label="Footer">
+        <a href="#workbench">Workbench</a>
+        <a href="#run-skill">Live Runner</a>
+        <a href="#collections">Collections</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/DevvGwardo/skills-nub-lol" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="x-footer-actions">
+        <button type="button" class="x-link-btn" id="reduceMotionBtn">Reduce motion: Off</button>
+        <span class="x-footer-legal">skills.nub.lol · DevvGwardo</span>
       </div>
     </div>
   </footer>
 
-  <!-- Cmd+K Command Palette -->
-  <div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Skill command palette" hidden>
-    <div class="cmd-backdrop" id="cmdBackdrop"></div>
-    <div class="cmd-panel">
-      <div class="cmd-input-row">
+  <!-- ============================== Command palette ============================== -->
+  <div class="x-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Search skills" hidden>
+    <div class="x-modal-backdrop" id="cmdBackdrop"></div>
+    <div class="x-modal-panel">
+      <div class="x-cmd-input-row">
         <label for="cmdInput" class="sr-only">Search skills</label>
         <input type="text" id="cmdInput" placeholder="Type a skill name, capability, or pack..." autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
-      <div class="cmd-results" id="cmdResults" role="listbox"></div>
-      <div class="cmd-foot">
-        <span><kbd>Up / Down</kbd> navigate</span>
+      <div class="x-cmd-results" id="cmdResults" role="listbox" aria-label="Skill results"></div>
+      <div class="x-cmd-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
         <span><kbd>Enter</kbd> select</span>
         <span><kbd>Esc</kbd> close</span>
       </div>
     </div>
   </div>
 
-  <!-- Multi-Skill Stack Builder Modal -->
-  <div class="cmd-modal" id="stackModal" role="dialog" aria-modal="true" aria-label="Skill Stack Builder" hidden>
-    <div class="cmd-backdrop" id="stackBackdrop"></div>
-    <div class="cmd-panel stack-panel">
-      <div class="stack-head">
+  <!-- ============================== Stack builder ============================== -->
+  <div class="x-modal" id="stackModal" role="dialog" aria-modal="true" aria-labelledby="stack-title" hidden>
+    <div class="x-modal-backdrop" id="stackBackdrop"></div>
+    <div class="x-modal-panel x-stack-panel">
+      <div class="x-stack-head">
         <div>
-          <span class="ov-kicker">Bulk Stack Installer</span>
-          <h2 class="stack-title">Your Selected Skill Stack</h2>
+          <span class="x-kicker">Bulk Stack Installer</span>
+          <h2 class="x-stack-title" id="stack-title">Your selected skill stack</h2>
         </div>
-        <button type="button" class="copy-mini stack-close" id="closeStackBtn">Close</button>
+        <button type="button" class="x-link-btn" id="closeStackBtn">Close</button>
       </div>
-      <div class="stack-body">
-        <div class="stack-chips" id="stackChips"></div>
-        <div class="terminal-card">
-          <div class="terminal-bar">
-            <span>One-line installer for all selected skills</span>
-            <button type="button" class="copy-mini" id="copyStackCmdBtn">Copy Script</button>
+      <div class="x-stack-body">
+        <div class="x-stack-chips" id="stackChips"></div>
+        <div class="x-terminal">
+          <div class="x-term-bar">
+            <span class="x-term-title">One-line installer for every selected skill</span>
+            <button type="button" class="x-link-btn" id="copyStackCmdBtn">Copy script</button>
           </div>
-          <pre class="terminal-pre" id="stackCmdPre"></pre>
+          <pre class="x-term-pre" id="stackCmdPre"></pre>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="os-toast" id="osToast" role="status" aria-live="polite" hidden></div>
+  <div class="x-toast" id="osToast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="assets/system.js"></script>
-  <script type="module" src="assets/motion/motion.js"></script>
   <script src="./vendor/mascot-engine.js"></script>
   <script src="./skills-data.js"></script>
   <script src="./app.js"></script>

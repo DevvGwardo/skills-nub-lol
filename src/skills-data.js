@@ -1,7 +1,36 @@
 window.NUB_SKILLS = [
   {
-    "id": "argon-pc-subagent",
+    "id": "agent-text-ablation",
     "num": "01",
+    "name": "agent-text-ablation",
+    "origin": "Personal",
+    "category": "Agents & Code",
+    "tier": "PRO",
+    "lines": 144,
+    "typeLine": "Personal Skill · Agents & Code",
+    "desc": "Audit agent-facing docs, rules, and skills, convert every enforceable claim into types, lints, tests, or CI, then run a pre-registered blinded ablation to prove which remaining text earns its context window.",
+    "tags": [
+      "Ablation",
+      "AGENTS.md",
+      "Lints",
+      "Evals",
+      "Prune"
+    ],
+    "mood": "working",
+    "skillPath": "./skills/agent-text-ablation/SKILL.md",
+    "githubUrl": "https://github.com/DevvGwardo/skills-nub-lol/blob/main/src/skills/agent-text-ablation/SKILL.md",
+    "bytes": 6977,
+    "words": 1108,
+    "tokensEst": 1473,
+    "headings": 15,
+    "codeBlocks": 1,
+    "trigger": "Prove which AGENTS.md, rules, and SKILL.md text actually earns its context window",
+    "isNew": true,
+    "related": []
+  },
+  {
+    "id": "argon-pc-subagent",
+    "num": "02",
     "name": "argon-pc-subagent",
     "origin": "NubAgent",
     "category": "NubAgent",
@@ -28,7 +57,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "blueprint",
-    "num": "02",
+    "num": "03",
     "name": "blueprint",
     "origin": "NubAgent",
     "category": "NubAgent",
@@ -55,7 +84,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "nub-mascot",
-    "num": "03",
+    "num": "04",
     "name": "nub-mascot",
     "origin": "NubAgent",
     "category": "NubAgent",
@@ -84,7 +113,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "ui-eval-loop",
-    "num": "04",
+    "num": "05",
     "name": "ui-eval-loop",
     "origin": "NubAgent",
     "category": "NubAgent",
@@ -111,7 +140,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "awwwards",
-    "num": "05",
+    "num": "06",
     "name": "awwwards",
     "origin": "Personal",
     "category": "Design & Web",
@@ -140,7 +169,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "clone-site",
-    "num": "06",
+    "num": "07",
     "name": "clone-site",
     "origin": "Personal",
     "category": "Design & Web",
@@ -172,7 +201,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "design-taste-frontend",
-    "num": "07",
+    "num": "08",
     "name": "design-taste-frontend",
     "origin": "Personal",
     "category": "Design & Web",
@@ -201,7 +230,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "dom-clone",
-    "num": "08",
+    "num": "09",
     "name": "dom-clone",
     "origin": "Personal",
     "category": "Design & Web",
@@ -231,7 +260,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "jury",
-    "num": "09",
+    "num": "10",
     "name": "jury",
     "origin": "Personal",
     "category": "Design & Web",
@@ -260,7 +289,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "remix-site",
-    "num": "10",
+    "num": "11",
     "name": "remix-site",
     "origin": "Personal",
     "category": "Design & Web",
@@ -290,7 +319,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "shader-extract",
-    "num": "11",
+    "num": "12",
     "name": "shader-extract",
     "origin": "Personal",
     "category": "Design & Web",
@@ -320,7 +349,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "hyperframes",
-    "num": "12",
+    "num": "13",
     "name": "hyperframes",
     "origin": "Personal",
     "category": "Video & Motion",
@@ -353,7 +382,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "hyperframes-cli",
-    "num": "13",
+    "num": "14",
     "name": "hyperframes-cli",
     "origin": "Personal",
     "category": "Video & Motion",
@@ -384,7 +413,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "hyperframes-registry",
-    "num": "14",
+    "num": "15",
     "name": "hyperframes-registry",
     "origin": "Personal",
     "category": "Video & Motion",
@@ -413,7 +442,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "media-use",
-    "num": "15",
+    "num": "16",
     "name": "media-use",
     "origin": "Personal",
     "category": "Video & Motion",
@@ -442,7 +471,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "reverse-any-video",
-    "num": "16",
+    "num": "17",
     "name": "reverse-any-video",
     "origin": "Personal",
     "category": "Video & Motion",
@@ -472,7 +501,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "style-sampling",
-    "num": "17",
+    "num": "18",
     "name": "style-sampling",
     "origin": "Personal",
     "category": "Video & Motion",
@@ -503,7 +532,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "code-review",
-    "num": "18",
+    "num": "19",
     "name": "code-review",
     "origin": "Personal",
     "category": "Agents & Code",
@@ -530,7 +559,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "gemini-local-fs",
-    "num": "19",
+    "num": "20",
     "name": "gemini-local-fs",
     "origin": "Personal",
     "category": "Agents & Code",
@@ -557,7 +586,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "no-comments",
-    "num": "20",
+    "num": "21",
     "name": "no-comments",
     "origin": "Personal",
     "category": "Agents & Code",
@@ -586,7 +615,7 @@ window.NUB_SKILLS = [
   },
   {
     "id": "poteto-mode",
-    "num": "21",
+    "num": "22",
     "name": "poteto-mode",
     "origin": "Personal",
     "category": "Agents & Code",
